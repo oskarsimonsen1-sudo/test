@@ -3,6 +3,7 @@
 import { onRequest as ai } from "./functions/api/ai.js";
 import { onRequest as auth } from "./functions/api/auth/[action].js";
 import { json } from "./lib/core.js";
+export { Quota } from "./quota.js";
 
 export default {
   async fetch(request, env, ctx) {

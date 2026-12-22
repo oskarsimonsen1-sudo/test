@@ -6,6 +6,8 @@ Innhold
   src/worker.js       – sender /api/... til serverfunksjonene
   src/functions/...   – innlogging (/api/auth/...) og AI-lesing (/api/ai)
   src/lib/core.js     – felles hjelpefunksjoner
+  src/quota.js        – teller for AI-lesinger (Durable Object)
+  (AI-instruksjonen for hver prosjekttype ligger i src/functions/api/ai.js)
   wrangler.jsonc      – oppsettet Cloudflare leser
 
 1. GITHUB
@@ -20,7 +22,8 @@ Innhold
 3. BYGGEINNSTILLINGER (Settings → Build)
    Build command:   tomt
    Deploy command:  npx wrangler deploy
-   Lagringen (KV) lages automatisk ved første publisering.
+   Lagringen (KV) og telleren for AI-lesinger (Durable Object «Quota»)
+   lages automatisk ved publisering.
 
 4. HEMMELIGHETER (Settings → Variables and Secrets → Add)
    Legg inn alle fire som type «Secret»:
@@ -43,5 +46,13 @@ Innhold
 
 5. TEST
    Åpne adressen som slutter på .workers.dev, trykk «Logg inn», og les en kvittering med AI.
+
+BESKYTTELSE MOT MISBRUK
+   - AI-lesinger reserveres i telleren FØR AI-en kalles. Kan ikke telleren nås,
+     stoppes forespørselen.
+   - Feiler AI-kallet, får brukeren lesingen tilbake.
+   - Høyst 2 samtidige AI-forespørsler per bruker (4 for alle testere til sammen).
+   - Høyst 4 bilder per forespørsel.
+   - Sett i tillegg en utgiftsgrense på platform.claude.com (Spend limits).
 
 API-nøkler skal ALDRI ligge i GitHub eller i index.html, bare i Cloudflare.
