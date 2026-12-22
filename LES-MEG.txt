@@ -1,0 +1,37 @@
+KVITTERINGSMAPPA – OPPSETT PÅ CLOUDFLARE WORKERS
+=================================================
+
+Innhold
+  public/index.html   – nettsiden
+  src/worker.js       – sender /api/... til serverfunksjonene
+  src/functions/...   – innlogging (/api/auth/...) og AI-lesing (/api/ai)
+  src/lib/core.js     – felles hjelpefunksjoner
+  wrangler.jsonc      – oppsettet Cloudflare leser
+
+1. GITHUB
+   Legg ALT innholdet i denne mappen øverst i repositoryet ditt (ikke i en undermappe).
+   Slett de gamle mappene «functions» og «lib» som lå øverst fra før.
+   wrangler.jsonc må ligge øverst.
+
+2. NAVN
+   I wrangler.jsonc står "name": "test". Det må være nøyaktig samme navn som appen
+   din har i Cloudflare. Bytter du navn på appen, bytt også her.
+
+3. BYGGEINNSTILLINGER (Settings → Build)
+   Build command:   tomt
+   Deploy command:  npx wrangler deploy
+   Lagringen (KV) lages automatisk ved første publisering.
+
+4. HEMMELIGHETER (Settings → Variables and Secrets → Add)
+   Legg inn alle fire som type «Secret»:
+     ANTHROPIC_API_KEY   – fra platform.claude.com (sett også en utgiftsgrense der)
+     RESEND_API_KEY      – fra resend.com
+     MAIL_FROM           – f.eks. Kvitteringsmappa <kode@dittdomene.no>
+     SESSION_SECRET      – lang tilfeldig tekst, minst 40 tegn
+   Valgfritt: AI_MONTHLY_LIMIT (standard 300 lesinger per bruker per måned).
+   Hemmelighetene kan først legges inn når én publisering har lyktes.
+
+5. TEST
+   Åpne adressen som slutter på .workers.dev, trykk «Logg inn», og les en kvittering med AI.
+
+API-nøkler skal ALDRI ligge i GitHub eller i index.html, bare i Cloudflare.
