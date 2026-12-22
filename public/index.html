@@ -261,7 +261,6 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
     <select id="fs" aria-label="Status"><option value="">Alle statuser</option><option value="no">Ikke godkjent</option><option value="ok">Godkjent</option><option value="ai">Fylt ut av AI</option><option value="nofile">Mangler bilde</option><option value="dup">Mulige duplikater</option><option value="flag">Bør sjekkes</option><option value="nodate">Mangler dato</option></select>
     <button id="review">Gå gjennom</button>
   </div>
-  <p class="small" id="sample">Eksempeldata – slett postene, eller trykk «Tøm» øverst for å starte med dine egne.</p>
   <p class="small" id="info" style="margin:0 0 6px"></p>
   <div class="row head" id="head"><span></span><button class="sh" data-s="date">Dato</button><button class="sh" data-s="desc">Beskrivelse</button><button class="sh" data-s="cat">Kategori</button><button class="sh" data-s="amount" style="justify-content:flex-end">Beløp (kr)</button><span></span></div>
   <div id="rows" class="rows-ed"></div>
@@ -309,7 +308,7 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
   <div>
     <h1>Samle hele året. Gjør regnskapet på én kveld.</h1>
     <p>Ta bilde av kvitteringene når de kommer, legg dem i én mappe, og last alt opp her når skattemeldingen skal leveres eller prosjektet er ferdig. AI fyller ut, du sjekker og godkjenner. Passer for utleie, enkeltpersonforetak og hobby, reiser, arrangementer og foreninger.</p>
-    <a class="btn" href="#regnskap" style="margin-top:22px;text-decoration:none">Kom i gang</a>
+    <a class="btn" href="#regnskap" style="margin-top:22px;text-decoration:none">Lag ditt første prosjekt</a>
   </div>
   <div class="year" aria-label="Gjennom året samler du, i mars–april gjør du regnskapet">
     <span></span><span></span><span class="hot"></span><span class="hot"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -704,15 +703,7 @@ const kr=n=>new Intl.NumberFormat("nb-NO",{maximumFractionDigits:0}).format(n)+"
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const uid=()=>Math.random().toString(36).slice(2,9);
-const SAMPLE=[
- {id:"s6",date:"2026-01-01",desc:"Husleie januar",cat:"Leieinntekter",amount:9500},
- {id:"s7",date:"2026-02-01",desc:"Husleie februar",cat:"Leieinntekter",amount:9500},
- {id:"s1",date:"2026-01-20",desc:"Kommunale avgifter, 1. termin",cat:"Kommunale avgifter",amount:3420},
- {id:"s2",date:"2026-02-14",desc:"Nytt dusjbatteri",cat:"Vedlikehold",amount:2890},
- {id:"s3",date:"2026-03-10",desc:"Annonse på Finn",cat:"Andre kostnader",amount:590},
- {id:"s4",date:"2026-03-20",desc:"Husforsikring, utleiedel",cat:"Forsikring",amount:2100},
- {id:"s5",date:"2026-04-02",desc:"Maling stue",cat:"Vedlikehold",amount:1350}];
-let ALL={props:[{id:"p1",name:"Eksempel: utleie",type:"utleie",cats:stdCats("utleie"),items:SAMPLE.slice(),sample:true}]},S=ALL.props[0],last=null,tt;
+let ALL={props:[]},S=null,last=null,tt;
 const KEY="kvitteringsmappa.v2",OLDKEY="kvitteringsmappa.v1",MAX=1000,PAGE=50;let shown=PAGE;
 const $=id=>document.getElementById(id);
 function status(t){$("status").textContent=t}
@@ -731,7 +722,7 @@ async function loadThumbs(){const d=await idb;if(!d)return;const need=ALL.props.
   try{const st=d.transaction("t").objectStore("t");const fin=()=>{if(--n===0)render()};
   need.forEach(i=>{const q=st.get(i.id);q.onsuccess=()=>{if(q.result)i.thumb=q.result;fin()};q.onerror=fin})}catch(e){}}
 
-function summary(){
+function summary(){if(!S){updAI();return}
   let inn=0,ut=0;const by={};
   S.items.forEach(i=>{const a=+i.amount||0;kind(i.cat)==="inn"?inn+=a:ut+=a;by[i.cat]=(by[i.cat]||0)+a});
   const L=typeLbl(S);$("netl").textContent=L[2];$("inl").textContent=L[0];$("outl").textContent=L[1];
@@ -741,12 +732,11 @@ function summary(){
   const max=Math.max(1,...Object.values(by));
   const keys=catsOf(S).map(c=>c.n).filter(c=>by[c]);
   $("bars").innerHTML=keys.length?keys.map(c=>`<div class="bar ${kind(c)}"><span>${esc(c)}</span><div class="t"><span style="width:${(by[c]/max*100).toFixed(1)}%"></span></div><span class="v">${kr(by[c])}</span></div>`).join(""):'<p class="small">Ingen poster ennå.</p>';
-  $("sample").style.display=S.sample?"":"none";
   const open=ALL.props.filter(p=>!p.sample).reduce((n,p)=>n+p.items.filter(i=>!i.ok).length,0);
   $("finwarn").hidden=!open;$("finwarn").textContent=open?`${open===1?"1 post":open+" poster"} er ikke godkjent ennå. Du kan laste ned likevel.`:"";
   save();updAI();renderSteps();renderCheck();
 }
-function render(){
+function render(){if(!S)return;
   const list=currentList();
   $("srt").value=srt().k+":"+srt().d;
   document.querySelectorAll(".sh").forEach(b=>{const on=b.dataset.s===srt().k;b.classList.toggle("on",on);b.textContent=b.textContent.replace(/ [↑↓]$/,"")+(on?(srt().d>0?" ↑":" ↓"):"");b.setAttribute("aria-sort",on?(srt().d>0?"ascending":"descending"):"none")});
@@ -869,7 +859,6 @@ async function addFiles(files){
   $("skipd").hidden=true;
   if(!files.length){status(`Fant ingen bilder eller PDF-er blant ${total} filer.`);showSkipped(unsupported,[]);return}
   let skipped=0;if(files.length>MAX){skipped=files.length-MAX;files=files.slice(0,MAX)}
-  if(S.sample){S.items=[];S.sample=false}
   const have=new Set(S.items.map(i=>i.fsig).filter(Boolean)),dupNames=[];
   files=files.filter(f=>{const k=sig(f);if(have.has(k)){dupNames.push(f.name);return false}have.add(k);return true});
   let storeFail=0;
@@ -900,7 +889,7 @@ function showSkipped(a,b,c=[]){const l=[...a.map(n=>`${n} – ikke bilde eller P
 
 // AI-lesing
 const FILES=new Map();let AIS=null,LIM=null,ctl=null;
-const readable=()=>!LIM?[]:S.items.filter(i=>!i.aiDone&&!i.bad&&(FILES.has(i.id)||i.hasFile)&&(!i.pdf||!!window.pdfjsLib));
+const readable=()=>!LIM||!S?[]:S.items.filter(i=>!i.aiDone&&!i.bad&&(FILES.has(i.id)||i.hasFile)&&(!i.pdf||!!window.pdfjsLib));
 function updAI(){const n=AIS&&!locked()?readable().length:0;$("ai").hidden=!n;$("ai").textContent=`Les ${n} med AI`;renderSteps()}
 const FLAGS={pakostning:"Mulig påkostning",fellesgjeld:"Fellesgjeld",privat:"Mulig privat kjøp",avskrivning:"Må kanskje avskrives"};
 const projOf=p=>({type:p.type||"utleie",cats:catsOf(p).map(c=>({n:c.n,dir:c.dir}))});
@@ -1035,16 +1024,16 @@ const dz=$("drop");
 dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("on")});
 dz.addEventListener("dragleave",()=>dz.classList.remove("on"));
 dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("on");addFiles([...e.dataTransfer.files])});
-$("blank").onclick=()=>{if(S.sample){S.items=[];S.sample=false}
+$("blank").onclick=()=>{
   const id=uid();S.items.push({id,date:today(),desc:"",cat:"Andre kostnader",amount:0});pinId=id;
   $("q").value="";$("fk").value="";$("fs").value="";shown=PAGE;render();
   const row=document.querySelector(`#rows .row[data-id="${id}"]`);
   if(matchMedia("(max-width:760px)").matches){$("vonly").checked=false;openViewer(id);$("vdesc").focus()}
   else if(row){row.scrollIntoView({block:"center",behavior:"smooth"});row.querySelector(".ds").focus({preventScroll:true})}};
-$("reset").onclick=()=>{const ids=S.items.map(i=>i.id);ids.forEach(id=>FILES.delete(id));delFiles(ids);S.items=[];S.sample=false;status("");render()};
+$("reset").onclick=()=>{const ids=S.items.map(i=>i.id);ids.forEach(id=>FILES.delete(id));delFiles(ids);S.items=[];status("");render()};
 $("q").addEventListener("input",()=>{shown=PAGE;render()});$("fs").addEventListener("change",()=>{shown=PAGE;render()});$("fk").addEventListener("change",()=>{shown=PAGE;render()});
 function fillCats(){const f=$("fk").value;$("fk").innerHTML='<option value="">Alle kategorier</option>'+catOpts(S,f);if(![...$("fk").options].some(o=>o.value===f))$("fk").value="";$("vcat").innerHTML=catOpts(S)}
-addEventListener("claude:export",e=>e.detail.setRows("#rows",S.items.map(i=>({Prosjekt:S.name,Dato:i.date,Beskrivelse:i.desc,Kategori:i.cat,Beløp:i.amount,Status:i.ok?"Godkjent":"Ikke godkjent"}))));
+addEventListener("claude:export",e=>e.detail.setRows("#rows",(S?S.items:[]).map(i=>({Prosjekt:S.name,Dato:i.date,Beskrivelse:i.desc,Kategori:i.cat,Beløp:i.amount,Status:i.ok?"Godkjent":"Ikke godkjent"}))));
 
 // Gjennomgang
 let VL=[],VI=0,vurl=null,vtok=0,vprevFocus=null;
@@ -1098,9 +1087,10 @@ function renderTabs(){
     +ALL.props.map(p=>`<a href="#e-${esc(p.id)}" data-tab="e-${esc(p.id)}" role="tab" title="${esc(p.name)}">${esc(p.name||"Uten navn")}</a>`).join("")
     +'<button class="addp" id="addp" type="button">+ Nytt prosjekt</button>';
   markTabs()}
-function curTab(){const h=location.hash.slice(1);if(h==="regnskap")return "e-"+ALL.props[0].id;if(h==="priser")return h;return ALL.props.some(p=>"e-"+p.id===h)?h:"slik-gjor-du"}
+function curTab(){const h=location.hash.slice(1);if(h==="regnskap")return ALL.props.length?"e-"+ALL.props[0].id:"slik-gjor-du";if(h==="priser")return h;return ALL.props.some(p=>"e-"+p.id===h)?h:"slik-gjor-du"}
 function markTabs(){const t=curTab();document.querySelectorAll("#tablist [data-tab]").forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});document.querySelectorAll("#hnav [data-tab]").forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")})}
-function route(){const t=curTab(),p=ALL.props.find(x=>"e-"+x.id===t);
+function route(){if(location.hash==="#regnskap"&&!ALL.props.length){history.replaceState(null,"","#slik-gjor-du");setTimeout(openNew,0)}
+  const t=curTab(),p=ALL.props.find(x=>"e-"+x.id===t);
   $("tab-guide").hidden=!!p||t==="priser";$("tab-priser").hidden=t!=="priser";$("tab-regnskap").hidden=!p;
   if(p&&p!==S){if(!$("viewer").hidden)closeV();S=p;$("q").value="";$("fk").value="";$("fs").value="";shown=PAGE;status("");$("skipd").hidden=true;last=null}
   if(p){$("pname").textContent=p.name||"Uten navn";$("ptype").textContent=ptype(p.type).label;fillCats();editName(false);pdelArm(false);render()}
@@ -1116,7 +1106,7 @@ $("newpno").onclick=$("newpx").onclick=closeNew;
 $("newp").addEventListener("click",e=>{if(e.target.id==="newp")closeNew()});
 $("newp").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeNew()}if(e.key==="Enter"&&e.target.id==="newpn"){e.preventDefault();$("newpyes").click()}});
 $("newpyes").onclick=()=>{const type=($("newptypes").querySelector("input:checked")||{}).value||"egen";
-  const id=uid(),p={id,name:$("newpn").value.trim().slice(0,60)||`${ptype(type).label.split(/[ ,\/]/)[0]} ${ALL.props.length+1}`,type,cats:stdCats(type),items:[],sample:false};
+  const id=uid(),p={id,name:$("newpn").value.trim().slice(0,60)||`${ptype(type).label.split(/[ ,\/]/)[0]} ${ALL.props.length+1}`,type,cats:stdCats(type),items:[]};
   ALL.props.push(p);save();renderTabs();$("newp").hidden=true;location.hash="#e-"+id};
 function editName(on){$("pform").hidden=!on;$("pname").hidden=on;$("pact").hidden=on;if(on){$("pinput").value=S.name||"";$("pinput").focus();$("pinput").select()}}
 $("prename").onclick=()=>editName(true);
@@ -1163,15 +1153,14 @@ function confirmDlg(title,text,yes,fn){delPrev=document.activeElement;$("delt").
 function closeDel(){$("delmodal").hidden=true;cfmYes=null;delPrev?.focus?.()}
 const nk=n=>n===1?"1 kvittering":n+" kvitteringer";
 $("pdel").onclick=()=>{const last=ALL.props.length===1;
-  confirmDlg(`Slette «${S.name||"Uten navn"}»?`,`Prosjektet og ${nk(S.items.length)} slettes fra denne nettleseren, også bildene. Dette kan ikke angres. Originalfilene i mappen din blir ikke berørt.`+(last?" Siden det er det eneste prosjektet, får du et nytt, tomt prosjekt å begynne på.":""),"Slett prosjekt",()=>{
+  confirmDlg(`Slette «${S.name||"Uten navn"}»?`,`Prosjektet og ${nk(S.items.length)} slettes fra denne nettleseren, også bildene. Dette kan ikke angres. Originalfilene i mappen din blir ikke berørt.`+(last?" Du kan lage et nytt prosjekt etterpå.":""),"Slett prosjekt",()=>{
     const ids=S.items.map(i=>i.id);ids.forEach(id=>FILES.delete(id));delFiles(ids);
     const name=S.name;ALL.props=ALL.props.filter(p=>p!==S);
-    if(!ALL.props.length)ALL.props.push({id:uid(),name:"Mitt prosjekt",type:"egen",cats:stdCats("egen"),items:[],sample:false});
-    S=ALL.props[0];save();renderTabs();location.hash="#e-"+S.id;
+    S=ALL.props[0]||null;save();renderTabs();location.hash=S?"#e-"+S.id:"#slik-gjor-du";
     setTimeout(()=>{route();status(`«${name}» er slettet.`)},0)})};
 $("reset").onclick=()=>{if(!S.items.length){status("Prosjektet er allerede tomt.");return}
-  confirmDlg(`Tømme «${S.name||"Uten navn"}»?`,S.sample?"Eksempeldataene fjernes, og du kan begynne med dine egne kvitteringer.":`Alle ${nk(S.items.length)} i dette prosjektet slettes fra nettleseren. Prosjektet, navnet og kategoriene blir stående. Last ned regnskapet først hvis du vil ta vare på det. Dette kan ikke angres.`,"Tøm prosjektet",()=>{
-    ctl?.abort();const ids=S.items.map(i=>i.id);ids.forEach(id=>FILES.delete(id));delFiles(ids);S.items=[];S.sample=false;status("");render()})};
+  confirmDlg(`Tømme «${S.name||"Uten navn"}»?`,`Alle ${nk(S.items.length)} i dette prosjektet slettes fra nettleseren. Prosjektet, navnet og kategoriene blir stående. Last ned regnskapet først hvis du vil ta vare på det. Dette kan ikke angres.`,"Tøm prosjektet",()=>{
+    ctl?.abort();const ids=S.items.map(i=>i.id);ids.forEach(id=>FILES.delete(id));delFiles(ids);S.items=[];status("");render()})};
 $("delno").onclick=closeDel;
 $("delmodal").addEventListener("click",e=>{if(e.target.id==="delmodal")closeDel()});
 $("delmodal").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeDel()}
@@ -1189,8 +1178,7 @@ const sig=f=>[f.name,f.size,f.lastModified].join("|");
 const noFile=i=>!!i.fname&&!i.hasFile&&!FILES.has(i.id);
 function dupSet(){const m=new Map();for(const i of S.items){if(!(+i.amount))continue;const k=i.date+"|"+(+i.amount).toFixed(2)+"|"+i.cat;m.set(k,(m.get(k)||[]).concat(i))}
   return new Set([...m.values()].filter(a=>a.length>1).flat())}
-function renderCheck(){if(!$("chk"))return;
-  if(S.sample){$("chk").innerHTML='<li><span class="ic">i</span><div><b>Eksempeldata</b><small>Kontrollen vises når du har lagt inn dine egne kvitteringer.</small></div><span></span></li>';return}
+function renderCheck(){if(!$("chk")||!S)return;
   const it=S.items,files=it.filter(i=>i.fname).length,man=it.length-files,nf=it.filter(noFile).length,dups=dupSet().size,open=it.filter(i=>!i.ok).length,ups=S.uploads||[];
   const tot=ups.reduce((a,u)=>({chosen:a.chosen+u.chosen,added:a.added+u.added,over:a.over+(u.over||0),skipped:a.skipped.concat(u.skipped||[]),heic:a.heic.concat(u.heicFail||[])}),{chosen:0,added:0,over:0,skipped:[],heic:[]});
   const row=(ok,title,sub,btn,extra="")=>({ok,h:`<li class="${ok?"":"wa"}"><span class="ic">${ok?"✓":"!"}</span><div><b>${esc(title)}</b><small>${esc(sub)}</small></div>${btn||"<span></span>"}${extra}</li>`});
@@ -1210,8 +1198,8 @@ function renderCheck(){if(!$("chk"))return;
 $("chk").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;$("fs").value=b.dataset.f;$("q").value="";$("fk").value="";shown=PAGE;render();$("info").scrollIntoView({block:"start",behavior:"smooth"})});
 
 // Fremgang
-function renderSteps(){if(!$("steps"))return;
-  const real=!S.sample,n=real?S.items.length:0,ok=real?S.items.filter(i=>i.ok).length:0,left=AIS&&!locked()?readable().length:0,canAI=!!AIS&&!locked();
+function renderSteps(){if(!$("steps")||!S)return;
+  const n=S.items.length,ok=S.items.filter(i=>i.ok).length,left=AIS&&!locked()?readable().length:0,canAI=!!AIS&&!locked();
   const st=[
     {t:"Last opp",s:n?nk(n):"Bilder og PDF-er",done:n>0,a:"up"},
     {t:"Les med AI",s:ctl?"Leser …":!n?"Fyller ut for deg":!canAI?(locked()?"Logg inn først":"Fyll ut selv"):left?`${left} klare`:"Ferdig",done:n>0&&!ctl&&!locked()&&(!canAI||!left),a:"ai"},
@@ -1313,8 +1301,8 @@ const start=d=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){
   if(!(s&&Array.isArray(s.props))&&d&&Array.isArray(d.props))s=d;
   if(!(s&&Array.isArray(s.props))){let o=null;try{o=JSON.parse(localStorage.getItem(OLDKEY))}catch(e){}if(!(o&&Array.isArray(o.items))&&d&&Array.isArray(d.items))o=d;
     if(o&&Array.isArray(o.items))s={props:[{id:"p1",name:"Min utleie",type:"utleie",items:o.items,sample:!!o.sample,sort:o.sort}]}}
-  if(s&&Array.isArray(s.props)&&s.props.length){ALL=s;ALL.props.forEach(p=>{if(!p.id)p.id=uid();if(!PTYPES[p.type])p.type="utleie";if(!Array.isArray(p.cats)||!p.cats.length)p.cats=stdCats(p.type);if(!Array.isArray(p.items))p.items=[];if(p.sample){p.items=SAMPLE.slice();p.type="utleie";p.cats=stdCats("utleie");if(p.name==="Min utleie")p.name="Eksempel: utleie"}p.items.forEach(i=>{i.cat=fixCat(p,i.cat);if(i.thumb)putThumb(i.id,i.thumb)})})}
-  delete ALL.learn;S=ALL.props[0];renderTabs();route();if($("tab-regnskap").hidden)summary();loadThumbs()};
+  if(s&&Array.isArray(s.props)){s.props=s.props.filter(p=>p&&!p.sample);ALL=s;ALL.props.forEach(p=>{if(!p.id)p.id=uid();if(!PTYPES[p.type])p.type="utleie";if(!Array.isArray(p.cats)||!p.cats.length)p.cats=stdCats(p.type);if(!Array.isArray(p.items))p.items=[];p.items.forEach(i=>{i.cat=fixCat(p,i.cat);if(i.thumb)putThumb(i.id,i.thumb)})})}
+  delete ALL.learn;S=ALL.props[0]||null;save();renderTabs();route();if($("tab-regnskap").hidden)summary();loadThumbs()};
 window.claude?.hot?.snapshot?.(()=>strip());
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
