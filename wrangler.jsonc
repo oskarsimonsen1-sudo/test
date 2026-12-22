@@ -1,0 +1,14 @@
+{
+  // Navnet må være det samme som navnet på appen din i Cloudflare.
+  "name": "test",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "kv_namespaces": [
+    // Lagring for innloggingskoder og forbruk. Wrangler lager den automatisk ved første publisering.
+    { "binding": "KV" }
+  ],
+  "observability": { "enabled": true },
+  // Behold variabler som er lagt inn i Cloudflare ved hver publisering.
+  "keep_vars": true
+}
