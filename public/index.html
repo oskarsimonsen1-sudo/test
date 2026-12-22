@@ -669,6 +669,11 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
         <label style="display:grid;gap:4px;font-size:13px">E-post<input id="lemail" type="email" autocomplete="email" inputmode="email" placeholder="navn@eksempel.no"></label>
         <div><button id="lsend">Send kode</button></div>
       </div>
+      <div id="lgpw" hidden style="display:grid;gap:8px">
+        <label style="display:grid;gap:4px;font-size:13px"><span id="lpwl">Har du fått et testpassord?</span><input id="lpw" type="password" autocomplete="current-password" placeholder="Testpassord"></label>
+        <div><button id="lpwgo">Logg inn med passord</button></div>
+        <p id="lpwerr" role="alert" style="margin:0;color:#b42318;font-size:14px" hidden></p>
+      </div>
       <div id="lg2" hidden style="display:grid;gap:8px">
         <p id="lg2t" style="margin:0"></p>
         <label style="display:grid;gap:4px;font-size:13px">Kode fra e-posten<input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="font-size:22px;letter-spacing:6px;max-width:220px"></label>
@@ -997,12 +1002,13 @@ const locked=()=>MODE==="server"&&SRV&&SRV.login&&!SRV.valid;
 let lgEmail="";
 function aiCfgUI(){if(MODE!=="server"&&MODE!=="key")return;const srv=MODE==="server";
   $("aicfg").hidden=srv&&SRV.valid;$("aicfg").textContent=srv?"Logg inn for AI-lesing":"AI-innstillinger";
-  $("aitext").textContent=srv?"Logg inn med e-postadressen din for å bruke AI-lesing. Du får en engangskode på e-post – ingen passord.":"Til testing: lim inn din egen API-nøkkel fra Anthropic (platform.claude.com). Den lagres bare i denne nettleseren og sendes direkte til Anthropic. Ikke bruk dette når andre skal bruke siden – sett opp serverfunksjonen i stedet.";
-  $("lg1").hidden=!srv||!!lgEmail;$("lg2").hidden=!srv||!lgEmail;$("akeyw").hidden=srv;$("keybtns").hidden=srv;$("akey").value=lsGet(KEYK);
+  const pw=srv&&!!SRV.pw,mail=srv&&SRV.mail!==false;
+  $("aitext").textContent=srv?(mail?"Logg inn med e-postadressen din for å bruke AI-lesing. Du får en engangskode på e-post – ingen passord."+(pw?" Har du fått et testpassord, kan du bruke det i stedet.":""):"Skriv inn testpassordet du har fått for å bruke AI-lesing."):"Til testing: lim inn din egen API-nøkkel fra Anthropic (platform.claude.com). Den lagres bare i denne nettleseren og sendes direkte til Anthropic. Ikke bruk dette når andre skal bruke siden – sett opp serverfunksjonen i stedet.";
+  $("lg1").hidden=!srv||!mail||!!lgEmail;$("lgpw").hidden=!pw||!!lgEmail;$("lpwl").textContent=mail?"Har du fått et testpassord?":"Testpassord";$("lg2").hidden=!srv||!lgEmail;$("akeyw").hidden=srv;$("keybtns").hidden=srv;$("akey").value=lsGet(KEYK);
   $("acct").hidden=!(srv&&SRV.valid);
   $("hlogin").hidden=!(srv&&!SRV.valid);$("hacct").hidden=!(srv&&SRV.valid);
-  if(srv&&SRV.valid){$("hacctb").innerHTML=`<span class="em">${esc(SRV.email||"Konto")}</span><span class="ko">Konto</span>`;$("hacctb").title=SRV.email||"";$("husage").textContent=`Logget inn som ${SRV.email||""}. Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger denne måneden.`}
-  if(srv&&SRV.valid)$("acct").innerHTML=`Logget inn som <b>${esc(SRV.email||"")}</b> · Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger denne måneden · <button type="button" id="lout" style="all:unset;cursor:pointer;text-decoration:underline">Logg ut</button>`}
+  if(srv&&SRV.valid){$("hacctb").innerHTML=`<span class="em">${esc(SRV.email||"Konto")}</span><span class="ko">Konto</span>`;$("hacctb").title=SRV.email||"";$("husage").textContent=`Logget inn som ${SRV.email||""}. Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger ${SRV.tester?"for alle testere ":""}denne måneden.`}
+  if(srv&&SRV.valid)$("acct").innerHTML=`Logget inn som <b>${esc(SRV.email||"")}</b> · Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger ${SRV.tester?"for alle testere ":""}denne måneden · <button type="button" id="lout" style="all:unset;cursor:pointer;text-decoration:underline">Logg ut</button>`}
 const post=(u,b)=>fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b||{})}).then(async r=>({ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))})).catch(()=>({ok:false,status:0,j:{}}));
 const AUTHMSG={bad_email:"Sjekk e-postadressen.",wait:"Vent et halvt minutt før du ber om en ny kode.",too_many:"Du har bedt om mange koder. Prøv igjen om en time.",mail_failed:"Klarte ikke å sende e-posten. Prøv igjen senere.",not_configured:"Innlogging er ikke satt opp på serveren ennå.",expired:"Koden er utløpt eller allerede brukt. Be om en ny kode.",too_many_tries:"For mange feil forsøk. Be om en ny kode.",forbidden:"Forespørselen ble avvist."};
 async function refreshSrv(){try{const r=await fetch("/api/ai",{cache:"no-store"});const j=await r.json();if(j&&j.ready)SRV=j}catch(e){}}
@@ -1017,11 +1023,16 @@ $("lverify").onclick=async()=>{const code=$("lcode").value.replace(/\D/g,"");if(
   if($("lverify").disabled)return;$("lverify").disabled=true;const r=await post("/api/auth/verify",{email:lgEmail,code});$("lverify").disabled=false;
   if(!r.ok){status(r.j.error==="wrong_code"?`Feil kode.${r.j.left>0?` Du har ${r.j.left} forsøk igjen.`:""}`:AUTHMSG[r.j.error]||"Noe gikk galt. Prøv igjen.");$("lcode").select();return}
   await refreshSrv();lgEmail="";closeLogin();aiCfgUI();updAI();status("Du er logget inn. Du kan nå lese kvitteringer med AI.")};
+$("lpwgo").onclick=async()=>{const pw=$("lpw").value;const er=$("lpwerr");if(!pw){$("lpw").focus();return}
+  if($("lpwgo").disabled)return;$("lpwgo").disabled=true;er.hidden=true;const r=await post("/api/auth/password",{password:pw});$("lpwgo").disabled=false;
+  if(!r.ok){er.textContent=r.j.error==="wrong_password"?`Feil passord.${r.j.left>0&&r.j.left<=5?` Du har ${r.j.left} forsøk igjen.`:""}`:r.j.error==="too_many_tries"?"For mange feil forsøk. Prøv igjen om en time.":AUTHMSG[r.j.error]||"Noe gikk galt. Prøv igjen.";er.hidden=false;$("lpw").select();return}
+  $("lpw").value="";await refreshSrv();closeLogin();aiCfgUI();updAI();status("Du er logget inn som tester. Du kan nå lese kvitteringer med AI.")};
+$("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lpwgo").click()});
 $("lcode").addEventListener("keydown",e=>{if(e.key==="Enter")$("lverify").click()});
 $("lcode").addEventListener("input",e=>{if(e.target.value.replace(/\D/g,"").length===6)$("lverify").click()});
 $("acct").addEventListener("click",async e=>{if(e.target.id!=="lout")return;await post("/api/auth/logout");SRV.valid=false;SRV.email=null;aiCfgUI();updAI();status("Du er logget ut.")});
 let lpPrev=null;
-function openLogin(){lpPrev=document.activeElement;$("lmt").textContent=MODE==="server"?"Logg inn":"AI-innstillinger";$("aipanel").hidden=false;(MODE==="server"?(lgEmail?$("lcode"):$("lemail")):$("akey")).focus()}
+function openLogin(){lpPrev=document.activeElement;$("lpwerr").hidden=true;$("lmt").textContent=MODE==="server"?"Logg inn":"AI-innstillinger";$("aipanel").hidden=false;(MODE==="server"?(lgEmail?$("lcode"):SRV.mail===false?$("lpw"):$("lemail")):$("akey")).focus()}
 function closeLogin(){$("aipanel").hidden=true;lpPrev?.focus?.()}
 $("aicfg").onclick=openLogin;$("hlogin").onclick=openLogin;$("lmclose").onclick=closeLogin;
 $("aipanel").addEventListener("click",e=>{if(e.target.id==="aipanel")closeLogin()});

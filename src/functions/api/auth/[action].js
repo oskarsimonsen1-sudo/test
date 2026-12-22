@@ -1,12 +1,15 @@
 // Kvitteringsmappa – innlogging med engangskode på e-post (ingen passord). Ruter: /api/auth/start, verify, me, logout
+// Ruten /api/auth/password logger inn med testpassord (TEST_PASSWORD).
 // Miljøvariabler: SESSION_SECRET, RESEND_API_KEY, MAIL_FROM (f.eks. "Kvitteringsmappa <kode@dittdomene.no>"). KV-binding: KV.
 import {
   json, normEmail, emailKey, makeSession, readSession, sessionCookie,
-  sameOrigin, codeHash, same, newCode, kvGet, kvPut, SESSION_DAYS,
+  sameOrigin, codeHash, same, newCode, kvGet, kvPut, SESSION_DAYS, TESTER, pwHash, emailKey as hashKey,
 } from "../../../lib/core.js";
 
 const CODE_MINUTES = 10;
 const MAX_TRIES = 5;
+const PW_MAX_FAILS = 10; // feil passord per IP-adresse per time
+const TEST_DAYS = 7; // hvor lenge en tester er logget inn
 
 const mailHtml = (code) => `<div style="font-family:Arial,sans-serif;max-width:420px">
 <p>Koden din til Kvitteringsmappa er:</p>
@@ -16,7 +19,7 @@ const mailHtml = (code) => `<div style="font-family:Arial,sans-serif;max-width:4
 
 export async function onRequest({ request: req, env, params }) {
   const action = String(params.action || "");
-  if (!env.SESSION_SECRET || !env.RESEND_API_KEY || !env.MAIL_FROM || !env.KV) return json({ error: "not_configured" }, 503);
+  if (!env.SESSION_SECRET || !env.KV) return json({ error: "not_configured" }, 503);
 
   if (action === "me" && req.method === "GET") return json({ email: await readSession(env, req) });
 
@@ -27,6 +30,24 @@ export async function onRequest({ request: req, env, params }) {
 
   let body;
   try { body = await req.json(); } catch { return json({ error: "bad_request" }, 400); }
+
+  // Testpassord: felles passord som gir tilgang til AI-lesing for testere.
+  if (action === "password") {
+    if (!env.TEST_PASSWORD) return json({ error: "not_configured" }, 503);
+    const ip = req.headers.get("cf-connecting-ip") || "ukjent";
+    const fk = "pwfail:" + (await hashKey(env, ip));
+    const now = Date.now();
+    const fails = ((await kvGet(env, fk))?.t || []).filter((t) => now - t < 3_600_000);
+    if (fails.length >= PW_MAX_FAILS) return json({ error: "too_many_tries" }, 429);
+    const pw = String(body?.password || "").slice(0, 200);
+    if (!pw || !same(await pwHash(env, pw), await pwHash(env, env.TEST_PASSWORD))) {
+      await kvPut(env, fk, { t: [...fails, now] }, 3600);
+      return json({ error: "wrong_password", left: PW_MAX_FAILS - fails.length - 1 }, 400);
+    }
+    return json({ ok: true, email: TESTER }, 200, { "Set-Cookie": sessionCookie(await makeSession(env, TESTER), TEST_DAYS * 86400) });
+  }
+
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) return json({ error: "not_configured" }, 503);
   const email = normEmail(body?.email);
   if (!email) return json({ error: "bad_email" }, 400);
   const key = "code:" + (await emailKey(env, email));

@@ -31,6 +31,16 @@ Innhold
    Valgfritt: AI_MONTHLY_LIMIT (standard 300 lesinger per bruker per måned).
    Hemmelighetene kan først legges inn når én publisering har lyktes.
 
+4b. TESTPASSORD (valgfritt, men enklest for å komme i gang)
+   Legg til som «Secret»:
+     TEST_PASSWORD       – passordet du gir til testerne
+   Valgfritt:
+     TEST_LIMIT          – antall AI-lesinger alle testere deler per måned (standard 200)
+   Med bare testpassord trenger du ikke RESEND_API_KEY og MAIL_FROM ennå.
+   Da trenger du bare ANTHROPIC_API_KEY, SESSION_SECRET og TEST_PASSWORD.
+   Bytt passordet når du vil stenge for testere: da må de få det nye.
+   Alle som er logget inn med det gamle, blir logget ut når du bytter SESSION_SECRET.
+
 5. TEST
    Åpne adressen som slutter på .workers.dev, trykk «Logg inn», og les en kvittering med AI.
 

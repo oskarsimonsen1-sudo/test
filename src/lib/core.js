@@ -43,6 +43,9 @@ export const normEmail = (e) => {
 export const emailKey = async (env, e) => (await sha256hex(env.SESSION_SECRET + "|" + e)).slice(0, 40);
 
 export const SESSION_DAYS = 30;
+// Felles innlogging for testere med passord (TEST_PASSWORD). Deler én månedskvote (TEST_LIMIT).
+export const TESTER = "Testbruker";
+export const pwHash = (env, pw) => hmac(env.SESSION_SECRET, "pw|" + pw);
 export async function makeSession(env, email) {
   const p = b64u(enc.encode(JSON.stringify({ e: email, x: Date.now() + SESSION_DAYS * 864e5 })));
   return p + "." + (await hmac(env.SESSION_SECRET, p));
@@ -55,7 +58,7 @@ export async function readSession(env, req) {
   if (!p || !s || !same(await hmac(env.SESSION_SECRET, p), s)) return null;
   try {
     const d = JSON.parse(fromB64u(p));
-    return d.x > Date.now() && normEmail(d.e) ? d.e : null;
+    return d.x > Date.now() && (normEmail(d.e) || d.e === TESTER) ? d.e : null;
   } catch {
     return null;
   }

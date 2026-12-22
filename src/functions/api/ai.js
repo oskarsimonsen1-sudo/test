@@ -1,7 +1,7 @@
 // Kvitteringsmappa – serverfunksjon som lar nettsiden bruke Claude til å lese kvitteringer. Rute: /api/ai
-// Miljøvariabler: ANTHROPIC_API_KEY, SESSION_SECRET. Valgfritt: AI_MONTHLY_LIMIT (standard 300), AI_MODEL (standard claude-haiku-5-5).
+// Miljøvariabler: ANTHROPIC_API_KEY, SESSION_SECRET. Valgfritt: TEST_PASSWORD og TEST_LIMIT (standard 200, delt av alle testere). Valgfritt: AI_MONTHLY_LIMIT (standard 300), AI_MODEL (standard claude-haiku-5-5).
 // KV-binding: KV. Brukeren må være logget inn med kode på e-post.
-import { json, readSession, emailKey, month, sameOrigin, kvGet, kvPut } from "../../lib/core.js";
+import { json, readSession, emailKey, month, sameOrigin, kvGet, kvPut, TESTER } from "../../lib/core.js";
 
 const CATS = ["Leieinntekter", "Kommunale avgifter", "Forsikring", "Vedlikehold", "Husleie og felleskostnader", "Andre kostnader"];
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -36,7 +36,9 @@ Regler fra Skatteetaten:
 - Er det ikke en kvittering: desc "Ikke en kvittering", resten null.`;
 
 
-const LIMIT = (env) => Math.max(1, parseInt(env.AI_MONTHLY_LIMIT || "300", 10) || 300);
+const num = (v, d) => Math.max(1, parseInt(v || String(d), 10) || d);
+// Vanlige brukere: AI_MONTHLY_LIMIT hver. Alle testere med passord deler TEST_LIMIT.
+const LIMIT = (env, email) => (email === TESTER ? num(env.TEST_LIMIT, 200) : num(env.AI_MONTHLY_LIMIT, 300));
 const usageKey = async (env, email) => `use:${await emailKey(env, email)}:${month()}`;
 const USAGE_TTL = 40 * 86400; // forbruk slettes automatisk etter måneden
 
@@ -47,7 +49,7 @@ export async function onRequest({ request: req, env }) {
   if (req.method === "GET") {
     let used = 0;
     if (email) used = (await kvGet(env, await usageKey(env, email)))?.n || 0;
-    return json({ ready, login: true, valid: !!email, email, used, limit: LIMIT(env) });
+    return json({ ready, login: true, valid: !!email, email, used, limit: LIMIT(env, email), tester: email === TESTER, pw: !!env.TEST_PASSWORD, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM) });
   }
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!sameOrigin(req)) return json({ error: "forbidden" }, 403);
@@ -79,7 +81,7 @@ export async function onRequest({ request: req, env }) {
   // Månedlig tak per bruker, så ingen kan bruke opp API-kontoen
   const uk = await usageKey(env, email);
   const used = (await kvGet(env, uk))?.n || 0;
-  if (used + count > LIMIT(env)) return json({ error: "quota", used, limit: LIMIT(env) }, 429);
+  if (used + count > LIMIT(env, email)) return json({ error: "quota", used, limit: LIMIT(env, email) }, 429);
 
   let r;
   try {
@@ -107,5 +109,5 @@ export async function onRequest({ request: req, env }) {
   const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
   const now = (await kvGet(env, uk))?.n || 0;
   await kvPut(env, uk, { n: now + count }, USAGE_TTL);
-  return json({ text, used: now + count, limit: LIMIT(env) });
+  return json({ text, used: now + count, limit: LIMIT(env, email) });
 }
