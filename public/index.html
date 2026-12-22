@@ -91,6 +91,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <div class="pact" id="pact"><button class="ghost" id="prename">Endre navn</button><button class="ghost" id="pcats">Kategorier</button><button class="ghost" id="reset">Tøm</button><button class="ghost" id="pdel">Slett prosjekt</button></div>
 </div></section>
 <style>
+.alert{border-bottom:1px solid var(--line);padding:14px 0}
+.alertbox{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:6px 18px;align-items:start;background:light-dark(#fff6dd,#2a2108);color:light-dark(#4a3500,#ffe3a3);border:1.5px solid #e0a100;border-radius:14px;padding:14px 18px;font-size:14px;line-height:1.45}
+.alertbox b{color:light-dark(#2b1f00,#fff1cc)}
+.alertbox .ai2{grid-row:1/3;width:32px;height:32px;border-radius:50%;background:#e0a100;color:#1a1300;display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif}
+@media(max-width:760px){.alertbox{grid-template-columns:32px minmax(0,1fr);padding:12px 14px;font-size:13.5px}}
 .stepw{border-bottom:1px solid var(--line)}
 .steps{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .steps li{border-left:1px solid var(--line)}.steps li:last-child{border-right:1px solid var(--line)}
@@ -103,6 +108,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .steps button:focus-visible{outline:3px solid #2bb673;outline-offset:-3px}
 @media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.steps li{border-bottom:1px solid var(--line)}.steps li:nth-child(n+3){border-bottom:0}.steps li:nth-child(2n){border-right:1px solid var(--line)}}
 </style>
+<section class="alert"><div class="wrap"><div class="alertbox" role="note">
+  <span class="ai2" aria-hidden="true">!</span>
+  <div><b>Filene lagres bare på denne enheten, ikke på nettsiden.</b> Sletter du nettleserdata, bytter enhet eller nettleser, eller nettleseren rydder selv, kan alt bli borte for godt. Vi kan ikke hente det tilbake. Last ned Excel eller PDF når du er ferdig, og ta vare på originalfilene.</div>
+  <div><b>Dette er ikke et regnskapsprogram.</b> Kvitteringsmappa er et hjelpemiddel for å sortere kvitteringer og gir ikke regnskaps- eller skatteråd. AI-en kan ta feil. Du er selv ansvarlig for å kontrollere tallene og for det du fører i skattemeldingen eller regnskapet.</div>
+</div></div></section>
 <section class="stepw"><div class="wrap"><ol class="steps" id="steps" aria-label="Fremgang for dette prosjektet"></ol></div></section>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
@@ -300,6 +310,17 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
 .warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .warn div{background:var(--card);border-radius:12px;padding:16px}
 .warn b{display:block;margin-bottom:4px}
+.warn.strong div{background:light-dark(#fff6dd,#2a2108);color:light-dark(#4a3500,#ffe3a3);border-left:4px solid #e0a100}
+.warn.strong b{color:light-dark(#2b1f00,#fff1cc)}
+.usp{padding:36px 0 12px}
+.usp h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:16px}
+.uspg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.uspg>div{background:var(--card);border-radius:14px;padding:18px;line-height:1.45}
+.uspg b{display:block;font:700 18px "Space Grotesk",sans-serif;margin:10px 0 4px}
+.uspg .ui{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--field);color:var(--mintInk)}
+.uspg .ui svg{width:22px;height:22px}
+@media(max-width:900px){.uspg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.uspg{grid-template-columns:1fr;gap:8px}.uspg>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px;padding:14px 16px;font-size:15px}.uspg .ui{width:36px;height:36px;grid-row:1/3}.uspg b{margin:6px 0 2px;font-size:17px}}
 .gcta{padding:8px 0 48px}
 .gcta a{text-decoration:none}
 </style>
@@ -317,6 +338,18 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
   </div>
 </div></section>
 
+<section class="usp"><div class="wrap">
+  <h2>Hvorfor Kvitteringsmappa?</h2>
+  <div class="uspg">
+    <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Kvitteringene blir hos deg</b>Alt lagres bare i nettleseren din. Vi har ingen kopi av kvitteringene eller regnskapet ditt. Når AI-en leser en kvittering, sendes bildet bare for å bli lest, og det lagres ikke hos oss.</div>
+    <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg></span><b>Lav pris, én gang</b>Gratis å føre selv. AI-lesing fra 99 kr for hele sesongen. Ingen abonnement, og ingenting fornyes automatisk.</div>
+    <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><b>AI gjør grovarbeidet</b>Last opp hundrevis av bilder og PDF-er på én gang. AI-en fyller ut dato, beskrivelse, kategori og beløp.</div>
+    <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span><b>Du har kontrollen</b>Du ser hver kvittering ved siden av tallene og godkjenner én og én. Det som kan være feil, blir merket.</div>
+    <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg></span><b>Ferdig fil på en kveld</b>Last ned regnskapet som Excel eller PDF, klart til skattemeldingen, regnskapsføreren eller resten av gruppen.</div>
+    <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><rect x="15" y="9" width="6" height="11" rx="1.5"/><path d="M7 18h5"/></svg></span><b>Ingen app å installere</b>Fungerer i nettleseren på mobil og PC. Du trenger ingen konto for å føre selv, bare for AI-lesing.</div>
+  </div>
+</div></section>
+
 <section class="phases"><div class="wrap">
   <h2>Fremgangsmåten</h2>
 
@@ -327,6 +360,7 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
       <p class="when">Gjennom hele året</p>
       <ul>
         <li>Ta bilde av kvitteringen med en gang du har handlet noe til prosjektet. Papirkvitteringer blekner.</li>
+        <li id="tbli" hidden><b>Tips:</b> Med <a href="/ta-bilde/">Ta bilde-appen</a> tar du bilde med ett trykk, og det lagres rett i en mappe i Google Drive. Legg den på hjemskjermen på telefonen.</li>
         <li>Legg alt i én mappe per prosjekt, for eksempel «Utleie 2026» eller «Hyttetur 2026», på mobilen, i Google Drive eller i iCloud.</li>
         <li>Lagre fakturaer du får som PDF i samme mappe.</li>
         <li>For innbetalinger, som husleie, salg eller egenandeler: ta et skjermbilde i nettbanken, eller før dem inn selv.</li>
@@ -390,11 +424,12 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
 </div></section>
 
 <section class="gsec"><div class="wrap">
-  <h2>Greit å vite</h2>
-  <div class="warn">
-    <div><b>Kvitteringene ligger i nettleseren din</b>Ingenting lastes opp til oss. Nettleseren kan rydde bort dataene, særlig Safari etter en uke uten bruk. Gjør derfor alt i én økt og last ned regnskapet til slutt.</div>
-    <div><b>Ta vare på originalene</b>Siden er et arbeidsverktøy, ikke et arkiv. Behold årsmappen med bildene og PDF-ene.</div>
-    <div><b>Sjekk reglene hos Skatteetaten</b>Hva som er skattepliktig, og hva du kan trekke fra, avhenger av hva slags prosjekt det er. Kvitteringsmappa gir ikke skatteråd.</div>
+  <h2>Viktig å vite</h2>
+  <div class="warn strong">
+    <div><b>Filene lagres bare lokalt</b>Kvitteringene og regnskapet lagres bare i nettleseren på enheten du bruker, ikke på nettsiden. Vi har ingen kopi og kan ikke hente noe tilbake. Sletter du nettleserdata, bytter enhet eller nettleser, eller nettleseren rydder selv (særlig Safari etter en uke uten bruk), kan alt bli borte. Gjør alt i én økt og last ned regnskapet til slutt.</div>
+    <div><b>Ta vare på originalene</b>Siden er et arbeidsverktøy, ikke et arkiv. Behold mappen med bildene og PDF-ene. Skatteetaten og andre kan be om dokumentasjon i ettertid.</div>
+    <div><b>Ikke et regnskapsprogram</b>Kvitteringsmappa hjelper deg å sortere kvitteringer. Det er ikke et regnskapsprogram, og det gir ikke regnskaps- eller skatteråd. AI-en kan lese feil eller velge feil kategori.</div>
+    <div><b>Du har ansvaret for tallene</b>Du er selv ansvarlig for å kontrollere alt og for det du fører i skattemeldingen eller regnskapet. Kvitteringsmappa tar ikke ansvar for feil, tap eller krav som følger av bruken. Sjekk reglene hos Skatteetaten, eller spør en regnskapsfører.</div>
   </div>
 </div></section>
 
@@ -574,6 +609,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 .modal>div{background:var(--bg);color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:24px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .modal h2{font-size:24px;margin-bottom:10px;overflow-wrap:anywhere}
 .cat .tcl{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
+.newwarn{margin:0;font-size:13.5px;line-height:1.45;background:light-dark(#fff6dd,#2a2108);color:light-dark(#4a3500,#ffe3a3);border-left:4px solid #e0a100;border-radius:8px;padding:10px 12px}
 .tpick{border:0;margin:0;padding:0;display:grid;gap:8px}
 .tpick legend{font-size:13px;margin-bottom:6px;padding:0}
 .tpick label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 10px;align-items:start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
@@ -617,6 +653,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
   <label style="display:grid;gap:4px;font-size:13px">Navn<input id="newpn" maxlength="60" placeholder="F.eks. Sokkelleilighet, Firmaet mitt eller Hyttetur 2026"></label>
   <fieldset class="tpick" id="newptypes"><legend>Hva slags prosjekt?</legend></fieldset>
   <p class="small" style="margin:0">Typen gir ferdige kategorier og hjelper AI-en å velge riktig. Du kan endre kategoriene etterpå.</p>
+  <p class="newwarn"><b>Husk:</b> Prosjektet og filene lagres bare i denne nettleseren, ikke på nettsiden. Kvitteringsmappa er ikke et regnskapsprogram, og du er selv ansvarlig for tallene du bruker.</p>
   <div class="mbtn"><button class="ghost" id="newpno">Avbryt</button><button id="newpyes">Opprett prosjekt</button></div>
 </div></div>
 
@@ -638,7 +675,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 
 <div class="toast" id="toast"><span>Posten er slettet</span><button id="undo">Angre</button></div>
 
-<footer><div class="wrap">Kvitteringsmappa gir en oversikt, ikke regnskaps- eller skatterådgivning. Sjekk gjeldende regler hos Skatteetaten.</div></footer>
+<footer><div class="wrap">Kvitteringsmappa er ikke et regnskapsprogram og gir ikke regnskaps- eller skatteråd. Filene lagres bare i nettleseren din, ikke på nettsiden. Du er selv ansvarlig for tallene du bruker i skattemeldingen eller regnskapet. Sjekk gjeldende regler hos Skatteetaten.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -1245,7 +1282,7 @@ $("dlx").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fsta
     const head=["Prosjekt","Type","Inntekter","Kostnader","Resultat","Antall poster","Fra filer","Lagt inn manuelt","Godkjent"];
     const rows=ps.map(p=>{const t=totals(p);const nf=p.items.filter(i=>i.fname).length;return[p.name,ptype(p.type).label,t.inn,t.ut,t.inn-t.ut,p.items.length,nf,p.items.length-nf,p.items.filter(i=>i.ok).length]});
     const sum=head.map((h,k)=>k===0?"Totalt":k===1?"":rows.reduce((a,r)=>a+(+r[k]||0),0));
-    const sm=X.utils.aoa_to_sheet([["Regnskap – Kvitteringsmappa"],[`Laget ${new Date().toLocaleDateString("nb-NO")}`],[],head,...rows,...(rows.length>1?[sum]:[])]);
+    const sm=X.utils.aoa_to_sheet([["Regnskap – Kvitteringsmappa"],[`Laget ${new Date().toLocaleDateString("nb-NO")}`],["Oversikt laget med Kvitteringsmappa. Ikke et regnskapsprogram og ikke regnskaps- eller skatteråd. Kontroller tallene selv."],[],head,...rows,...(rows.length>1?[sum]:[])]);
     const rg=X.utils.decode_range(sm["!ref"]);for(let r=4;r<=rg.e.r;r++)for(let c=2;c<=4;c++){const a=X.utils.encode_cell({r,c});if(sm[a]&&sm[a].t==="n")sm[a].z=NUM}
     sm["!cols"]=[{wch:28},...head.slice(1).map(h=>({wch:Math.max(12,h.length+2)}))];
     X.utils.book_append_sheet(wb,sm,"Sammendrag");
@@ -1292,7 +1329,7 @@ $("dlp").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fsta
         body:sortDate(p.items).map(i=>[D(i.date),T(i.desc),T(i.cat),K(+i.amount||0),i.ok?"Ja":"Nei"]),
         headStyles:{fillColor:green,textColor:dark},columnStyles:{0:{cellWidth:22},2:{cellWidth:34},3:{halign:"right",cellWidth:30},4:{cellWidth:18}},styles:{fontSize:9,cellPadding:1.6}})}
     const n=doc.getNumberOfPages();for(let k=1;k<=n;k++){doc.setPage(k);doc.setFontSize(8);doc.setTextColor(120);
-      doc.text("Oversikt fra Kvitteringsmappa. Ikke regnskaps- eller skatteråd.",M,290);doc.text(`Side ${k} av ${n}`,W-M,290,{align:"right"});doc.setTextColor(0)}
+      doc.text("Oversikt fra Kvitteringsmappa. Ikke et regnskapsprogram eller skatteråd. Kontroller tallene selv.",M,290);doc.text(`Side ${k} av ${n}`,W-M,290,{align:"right"});doc.setTextColor(0)}
     if(await saveFile(`Kvitteringsmappa ${yearOf()}.pdf`,doc.output("blob")))fstat("PDF-rapporten er lastet ned.")}
   catch(e){fstat("Kunne ikke lage PDF-rapporten. Sjekk nettforbindelsen og prøv igjen.")}
   finally{busy($("dlp"),false)}};
@@ -1306,6 +1343,8 @@ const start=d=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){
 window.claude?.hot?.snapshot?.(()=>strip());
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+// Vis lenken til Ta bilde-appen bare når den er satt opp på denne adressen
+fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&j.googleClientId)document.getElementById("tbli").hidden=false}).catch(()=>{});
 </script>
 </body>
 </html>

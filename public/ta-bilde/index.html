@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ta bilde – Kvitteringsmappa</title>
+<meta name="description" content="Ta bilde av kvitteringer og lagre dem rett i en mappe i din egen Google Drive.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b8f5d0">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ta bilde">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5a5a5a,#a5a5a5);--line:light-dark(#e3e3e3,#2a2a2a);--mint:#b8f5d0;--mintInk:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#121a15);--card:light-dark(#f6f6f6,#161616);--warnBg:light-dark(#fff6dd,#2a2108);--warnInk:light-dark(#4a3500,#ffe3a3)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Space Grotesk",sans-serif;letter-spacing:-.01em;margin:0}
+button,.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,.btn:focus-visible,label.big:focus-within{outline:3px solid #2bb673;outline-offset:3px}
+input[type=text]{font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.small{font-size:13px;color:var(--mut)}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.logo i{width:20px;height:26px;background:var(--mint);border:2px solid var(--ink);border-radius:3px;display:block;clip-path:polygon(0 0,100% 0,100% 100%,83% 92%,66% 100%,50% 92%,33% 100%,16% 92%,0 100%)}
+.acct{position:relative}
+.acct>button{min-height:40px;padding:0 12px;font-size:14px;border-width:1.5px;max-width:52vw}
+.acct>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:12px;width:min(280px,calc(100vw - 36px));display:grid;gap:8px;z-index:5}
+main{padding:22px 0 calc(32px + env(safe-area-inset-bottom))}
+.hero h1{font-size:30px;line-height:1.1;margin-bottom:8px}
+.hero p{margin:0 0 18px;color:var(--mut)}
+.folder{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:14px}
+.folder button{min-height:36px;padding:0 12px;font-size:14px;border-width:1.5px;background:var(--field);color:var(--mintInk);border-color:transparent}
+label.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;aspect-ratio:1.5;max-height:46vh;border-radius:22px;background:var(--mint);color:#0b0b0b;font:700 24px "Space Grotesk",sans-serif;cursor:pointer;border:2px solid #0b0b0b;user-select:none;-webkit-user-select:none}
+label.big:active{transform:scale(.985)}
+label.big svg{width:64px;height:64px}
+label.big input,label.alt input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+label.alt{display:flex;margin-top:10px;width:100%;position:relative}
+label.alt span{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:2px solid var(--ink);font-weight:600}
+label.alt:focus-within span{outline:3px solid #2bb673;outline-offset:3px}
+#msg{min-height:24px;margin:14px 0 0;font-size:15px}
+#msg.err{color:light-dark(#b42318,#ff8a80)}
+.banner{display:grid;gap:10px;background:var(--warnBg);color:var(--warnInk);border:1.5px solid #e0a100;border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
+.banner b{color:light-dark(#2b1f00,#fff1cc)}
+.banner button{justify-self:start}
+h2{font-size:20px;margin:28px 0 10px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:8px 8px 8px 8px}
+.list img,.list .pdf{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--line);display:grid;place-items:center;font:700 12px Inter,sans-serif;color:var(--mut)}
+.list b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list small{font-size:13px;color:var(--mut)}
+.list small.ok{color:light-dark(#137a46,#7fe0ad)}
+.list small.wait{color:light-dark(#8a5a00,#ffd27a)}
+.list small.bad{color:light-dark(#b42318,#ff8a80)}
+.list button{min-height:40px;width:40px;padding:0;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px}
+.empty{color:var(--mut);font-size:14px;background:var(--card);border-radius:12px;padding:14px}
+details{margin-top:24px;background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px}
+details summary{cursor:pointer;font-weight:600}
+details ol{margin:8px 0 0;padding-left:20px}
+.note{margin-top:14px;font-size:13px;line-height:1.45;background:var(--warnBg);color:var(--warnInk);border-left:4px solid #e0a100;border-radius:8px;padding:10px 12px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 10px}
+dialog .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;font-size:15px;box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:calc(100vw - 24px);z-index:10}
+.toast button{min-height:36px;padding:0 12px;background:var(--bg);color:var(--ink);border-color:var(--bg);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/"><i aria-hidden="true"></i>Kvitteringsmappa</a>
+  <div class="acct" id="acct" hidden>
+    <button class="ghost" id="acctb" aria-expanded="false" aria-controls="menu"><span id="acctn">Google Drive</span></button>
+    <div class="menu" id="menu" hidden>
+      <span class="small" id="accte"></span>
+      <button class="ghost" id="logout">Koble fra Google Drive</button>
+    </div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+  <section id="setup" hidden>
+    <div class="hero"><h1>Ta bilde</h1><p>Denne siden er ikke satt opp ennå. Eieren av nettsiden må legge inn en Google-klient-ID (GOOGLE_CLIENT_ID) hos Cloudflare.</p></div>
+  </section>
+
+  <section id="connect" hidden>
+    <div class="hero">
+      <h1>Ta bilde av kvitteringen med en gang</h1>
+      <p>Bildene lagres rett i en mappe i din egen Google Drive. Når skattemeldingen kommer, laster du ned mappen og legger alt inn i Kvitteringsmappa.</p>
+    </div>
+    <button id="gconnect">Koble til Google Drive</button>
+    <p class="small" style="margin-top:10px">Appen får bare tilgang til mappen og bildene den selv lager, ikke resten av Google Drive-en din.</p>
+  </section>
+
+  <section id="cam" hidden>
+    <div class="folder">Lagres i <button id="fbtn" aria-label="Bytt mappe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span id="fname">Kvitteringer</span></button></div>
+    <label class="big" id="shootl">
+      <input id="shot" type="file" accept="image/*" capture="environment">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+      Ta bilde
+    </label>
+    <label class="alt"><input id="pick" type="file" accept="image/*,application/pdf" multiple><span>Velg fra bilder eller filer</span></label>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div class="banner" id="relog" hidden>
+      <div><b id="relogt">Logg inn på nytt for å laste opp.</b> Bildene ligger trygt på telefonen til da.</div>
+      <button id="relogb">Fortsett med Google</button>
+    </div>
+    <h2>Siste bilder</h2>
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty">Ingen bilder ennå. Trykk «Ta bilde» når du har handlet noe.</p>
+  </section>
+
+  <details>
+    <summary>Legg appen på hjemskjermen</summary>
+    <ol>
+      <li><b>iPhone:</b> Åpne siden i Safari, trykk Del-knappen og velg «Legg til på Hjem-skjerm».</li>
+      <li><b>Android:</b> Åpne siden i Chrome, trykk ⋮ og velg «Installer app» eller «Legg til på startskjermen».</li>
+    </ol>
+  </details>
+  <p class="note">Bildene lagres i din egen Google Drive. Kvitteringsmappa har ingen kopi og kan ikke hente dem tilbake. Er du uten nett, venter bildene på telefonen og lastes opp når du er på nett igjen.</p>
+</div></main>
+
+<dialog id="fdlg" aria-labelledby="fdlgt">
+  <form method="dialog" id="fform">
+    <h2 id="fdlgt">Mappe i Google Drive</h2>
+    <label class="small" for="finput">Navn på mappen</label>
+    <input type="text" id="finput" maxlength="80" autocomplete="off">
+    <p class="small">Finnes ikke mappen, lages den. Tips: én mappe per prosjekt eller år, for eksempel «Utleie 2026» eller «Hyttetur 2026».</p>
+    <div class="btns"><button class="ghost" value="cancel" formnovalidate>Avbryt</button><button value="ok" id="fok">Bruk mappen</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastt"></span><button id="toastb" hidden>Angre</button></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SCOPE="https://www.googleapis.com/auth/drive.file email";
+const DRIVE="https://www.googleapis.com/drive/v3";
+const UPLOAD="https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name";
+const LS="kvbilde.v1";
+const year=()=>new Date().getFullYear();
+const pad=n=>String(n).padStart(2,"0");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+// ---------- Lagring på telefonen ----------
+let ST={email:"",folder:null,fids:{},recent:[]};
+try{Object.assign(ST,JSON.parse(localStorage.getItem(LS)||"{}"))}catch{}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch{}};
+if(!Array.isArray(ST.recent))ST.recent=[];if(!ST.fids||typeof ST.fids!=="object")ST.fids={};
+// Følger mappenavnet standarden «Kvitteringer ÅÅÅÅ», bytt år av seg selv
+const defName=()=>"Kvitteringer "+year();
+if(!ST.folder||!ST.folder.name)ST.folder={name:defName()};
+if(/^Kvitteringer \d{4}$/.test(ST.folder.name)&&ST.folder.name!==defName())ST.folder={name:defName()};
+
+// Kø i IndexedDB: bilder som ikke er lastet opp ennå
+let dbp=null;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open("kvbilde",1);r.onupgradeneeded=()=>r.result.createObjectStore("q",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function qop(mode,fn){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("q",mode),s=t.objectStore("q");let out;const r=fn(s);if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+const qPut=e=>qop("readwrite",s=>s.put(e));
+const qDel=id=>qop("readwrite",s=>s.delete(id));
+const qAll=()=>qop("readonly",s=>s.getAll());
+try{navigator.storage?.persist?.()}catch{}
+
+// ---------- Google-innlogging (bare i nettleseren, ingen server) ----------
+let CLIENT_ID="",tokenClient=null,TOK=null,tokWait=null;
+try{const t=JSON.parse(sessionStorage.getItem("kvbilde.tok")||"null");if(t&&t.exp>Date.now()+60000)TOK=t}catch{}
+const tokenOk=()=>TOK&&TOK.exp>Date.now()+60000;
+function loadGis(){return new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error("gis"));document.head.appendChild(s)})}
+function initClient(){
+  tokenClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:()=>{},error_callback:()=>{}});
+}
+// Må kalles rett fra et trykk, ellers kan nettleseren stoppe innloggingsvinduet
+function signIn(){
+  if(!tokenClient){msg("Google-innloggingen er ikke lastet ennå. Prøv igjen om et øyeblikk.",true);return Promise.reject()}
+  return tokWait=new Promise((res,rej)=>{
+    tokenClient.callback=async r=>{
+      if(r.error){rej(r);return}
+      TOK={t:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000};
+      try{sessionStorage.setItem("kvbilde.tok",JSON.stringify(TOK))}catch{}
+      if(!google.accounts.oauth2.hasGrantedAllScopes(r,"https://www.googleapis.com/auth/drive.file")){TOK=null;rej({error:"scope"});return}
+      try{const u=await gfetch("https://www.googleapis.com/oauth2/v3/userinfo");if(u.ok){const j=await u.json();ST.email=j.email||ST.email;save()}}catch{}
+      res(TOK)};
+    tokenClient.error_callback=e=>rej(e);
+    tokenClient.requestAccessToken({prompt:ST.email?"":"consent",login_hint:ST.email||undefined});
+  }).finally(()=>{tokWait=null});
+}
+async function gfetch(url,opt={}){
+  if(!tokenOk())throw{auth:true};
+  const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:"Bearer "+TOK.t}});
+  if(r.status===401){TOK=null;try{sessionStorage.removeItem("kvbilde.tok")}catch{};throw{auth:true}}
+  return r;
+}
+
+// ---------- Mappe i Drive ----------
+// Finner mappen med dette navnet (blant mappene appen selv har laget), eller lager den
+async function ensureFolder(name){
+  if(ST.fids[name])return ST.fids[name];
+  const q=`mimeType='application/vnd.google-apps.folder' and name='${name.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}' and trashed=false`;
+  const r=await gfetch(`${DRIVE}/files?q=${encodeURIComponent(q)}&fields=files(id,name)&spaces=drive&pageSize=1`);
+  if(!r.ok)throw{http:r.status};
+  const j=await r.json();let id=j.files&&j.files[0]&&j.files[0].id;
+  if(!id){const c=await gfetch(`${DRIVE}/files?fields=id`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,mimeType:"application/vnd.google-apps.folder"})});
+    if(!c.ok)throw{http:c.status};id=(await c.json()).id}
+  ST.fids[name]=id;save();return id;
+}
+async function upload(e){
+  const send=async pid=>{const fd=new FormData();fd.append("metadata",new Blob([JSON.stringify({name:e.name,parents:[pid]})],{type:"application/json"}));fd.append("file",e.blob,e.name);return gfetch(UPLOAD,{method:"POST",body:fd})};
+  const name=e.folder||ST.folder.name;
+  let r=await send(await ensureFolder(name));
+  if(r.status===404){delete ST.fids[name];save();r=await send(await ensureFolder(name))} // mappen er slettet i Drive: lag den på nytt
+  if(!r.ok)throw{http:r.status};
+  return (await r.json()).id;
+}
+
+// ---------- Bilder ----------
+function stamp(d=new Date()){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}.${pad(d.getMinutes())}.${pad(d.getSeconds())}`}
+async function toJpeg(file,max=2000,q=.85){
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
+  catch{bmp=await new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};i.src=u})}
+  const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,s=Math.min(1,max/Math.max(w,h));
+  const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",q));
+  const t=document.createElement("canvas"),ts=96/Math.max(c.width,c.height);t.width=Math.max(1,Math.round(c.width*ts));t.height=Math.max(1,Math.round(c.height*ts));t.getContext("2d").drawImage(c,0,0,t.width,t.height);
+  bmp.close?.();
+  return{blob,thumb:t.toDataURL("image/jpeg",.7)};
+}
+async function addFiles(files,fromCamera){
+  const list=[...files];if(!list.length)return;
+  msg(list.length>1?`Gjør klar ${list.length} filer …`:"Gjør klar bildet …");
+  let n=0;const base=stamp();
+  for(const [k,f] of list.entries()){
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const suf=list.length>1?` (${k+1})`:"";
+    try{
+      let blob,thumb="",name;
+      if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){blob=f;name=`Kvittering ${base}${suf}.pdf`}
+      else if(/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)){({blob,thumb}=await toJpeg(f));name=`Kvittering ${base}${suf}.jpg`}
+      else{msg(`«${f.name}» er ikke et bilde eller en PDF.`,true);continue}
+      if(blob.size>25*1024*1024){msg(`«${f.name}» er for stor (over 25 MB).`,true);continue}
+      await qPut({id,blob,name,folder:ST.folder.name,created:Date.now()});
+      ST.recent.unshift({id,name,thumb,status:"kø",folder:ST.folder.name,time:Date.now()});n++;
+    }catch(e){msg(`Klarte ikke å lese «${f.name}». Prøv å ta bildet på nytt.`,true)}
+  }
+  ST.recent=ST.recent.slice(0,30);save();renderList();
+  if(n){if(fromCamera&&navigator.vibrate)try{navigator.vibrate(30)}catch{};flush()}
+}
+
+// ---------- Opplasting ----------
+let flushing=false;
+async function flush(){
+  if(flushing)return;flushing=true;
+  try{
+    let q=(await qAll()).sort((a,b)=>a.created-b.created);
+    if(!q.length){return}
+    if(!navigator.onLine){msg(`Ingen nett. ${q.length===1?"Bildet":q.length+" bilder"} lastes opp når du er på nett igjen.`);return}
+    if(!tokenOk()){showRelog(q.length);return}
+    hideRelog();
+    let done=0;
+    for(const e of q){
+      setStatus(e.id,"laster");msg(`Laster opp ${done+1} av ${q.length} …`);
+      try{
+        const fileId=await upload(e);
+        await qDel(e.id);setStatus(e.id,"ok",fileId);done++;
+      }catch(err){
+        if(err&&err.auth){setStatus(e.id,"kø");showRelog((await qAll()).length);msg("");return}
+        if(!navigator.onLine){setStatus(e.id,"kø");msg("Mistet nettet. Resten lastes opp når du er på nett igjen.");return}
+        setStatus(e.id,"feil");msg("Noe gikk galt med opplastingen. Prøver igjen senere.",true);return;
+      }
+    }
+    msg(done===1?"Lagret i Google Drive.":`${done} bilder er lagret i Google Drive.`);
+  }finally{flushing=false}
+}
+function setStatus(id,status,fileId){const r=ST.recent.find(x=>x.id===id);if(!r)return;r.status=status;if(fileId)r.fileId=fileId;save();renderList()}
+
+// ---------- Visning ----------
+let msgT;
+function msg(t,err){const m=$("msg");m.textContent=t||"";m.className=err?"err":"";clearTimeout(msgT);if(t&&!err&&/^Lagret|er lagret/.test(t))msgT=setTimeout(()=>{if(m.textContent===t)m.textContent=""},5000)}
+function showRelog(n){$("relogt").textContent=n?`${n===1?"1 bilde venter":n+" bilder venter"} på å bli lastet opp. Logg inn på nytt for å fortsette.`:"Logg inn på nytt for å laste opp.";$("relog").hidden=false}
+function hideRelog(){$("relog").hidden=true}
+const ST_TXT={kø:["wait","Venter på opplasting"],laster:["wait","Laster opp …"],ok:["ok","Lagret i Drive"],feil:["bad","Ikke lastet opp – prøver igjen"]};
+function when(t){const d=new Date(t),n=new Date();const same=d.toDateString()===n.toDateString();return same?`i dag ${pad(d.getHours())}:${pad(d.getMinutes())}`:`${d.getDate()}.${d.getMonth()+1}. ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function renderList(){
+  const L=ST.recent;$("empty").hidden=!!L.length;
+  $("list").innerHTML=L.map(r=>{const [c,t]=ST_TXT[r.status]||ST_TXT.kø;
+    return `<li data-id="${esc(r.id)}">${r.thumb?`<img src="${esc(r.thumb)}" alt="">`:`<span class="pdf">PDF</span>`}<div><b>${esc(r.name.replace(/^Kvittering /,"").replace(/\.(jpg|pdf)$/,""))}</b><small class="${c}">${esc(t)} · ${esc(r.folder||"")}</small></div><button data-del aria-label="Slett ${esc(r.name)}">✕</button></li>`}).join("");
+}
+function renderAll(){
+  $("fname").textContent=ST.folder.name;
+  const on=!!ST.email||tokenOk();
+  $("connect").hidden=on;$("cam").hidden=!on;$("acct").hidden=!on;
+  $("acctn").textContent=ST.email?ST.email.split("@")[0]:"Google Drive";$("accte").textContent=ST.email?`Koblet til som ${ST.email}`:"Koblet til Google Drive";
+  renderList();
+}
+
+// ---------- Angre / slett ----------
+let toastT,undoFn=null;
+function toast(t,undo){$("toastt").textContent=t;$("toastb").hidden=!undo;undoFn=undo||null;$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").hidden=true;undoFn=null},6000)}
+$("toastb").onclick=()=>{const f=undoFn;undoFn=null;$("toast").hidden=true;f&&f()};
+$("list").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-del]");if(!b)return;const id=b.closest("li").dataset.id;const i=ST.recent.findIndex(x=>x.id===id);if(i<0)return;const r=ST.recent[i];
+  if(r.status==="ok"&&r.fileId){
+    if(!tokenOk()){showRelog(0);msg("Logg inn på nytt for å slette bildet fra Google Drive.",true);return}
+    try{const x=await gfetch(`${DRIVE}/files/${encodeURIComponent(r.fileId)}?fields=id`,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({trashed:true})});if(!x.ok&&x.status!==404)throw 0}
+    catch(err){if(err&&err.auth){showRelog(0);return}msg("Klarte ikke å slette bildet i Google Drive.",true);return}
+    ST.recent.splice(i,1);save();renderList();
+    toast("Flyttet til papirkurven i Drive.",async()=>{try{const x=await gfetch(`${DRIVE}/files/${encodeURIComponent(r.fileId)}?fields=id`,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({trashed:false})});if(!x.ok)throw 0;ST.recent.splice(Math.min(i,ST.recent.length),0,r);save();renderList()}catch{msg("Klarte ikke å angre. Bildet ligger i papirkurven i Google Drive.",true)}});
+  }else{
+    const q=(await qAll()).find(x=>x.id===id);await qDel(id);ST.recent.splice(i,1);save();renderList();
+    toast("Bildet er slettet.",async()=>{if(q)await qPut(q);ST.recent.splice(Math.min(i,ST.recent.length),0,r);save();renderList();flush()});
+  }
+});
+
+// ---------- Hendelser ----------
+$("shot").addEventListener("change",e=>{addFiles(e.target.files,true);e.target.value=""});
+$("pick").addEventListener("change",e=>{addFiles(e.target.files,false);e.target.value=""});
+$("gconnect").onclick=async()=>{try{await signIn();renderAll();flush()}catch(e){if(e&&e.error==="scope")msg("Du må gi tilgang til Google Drive for at bildene skal kunne lagres.",true);else if(e)msg("Innloggingen ble avbrutt.",true);$("cam").hidden||0}};
+$("relogb").onclick=async()=>{try{await signIn();hideRelog();renderAll();flush()}catch(e){if(e&&e.error==="scope")msg("Du må gi tilgang til Google Drive for at bildene skal kunne lagres.",true);else if(e)msg("Innloggingen ble avbrutt.",true)}};
+$("acctb").onclick=()=>{const o=$("menu").hidden;$("menu").hidden=!o;$("acctb").setAttribute("aria-expanded",String(o))};
+document.addEventListener("click",e=>{if(!e.target.closest("#acct")){$("menu").hidden=true;$("acctb").setAttribute("aria-expanded","false")}});
+$("logout").onclick=async()=>{
+  const waiting=(await qAll()).length;
+  if(waiting&&!confirm(`${waiting===1?"1 bilde":waiting+" bilder"} er ikke lastet opp ennå og slettes fra telefonen hvis du kobler fra. Vil du fortsette?`))return;
+  try{if(TOK&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(TOK.t,()=>{})}catch{}
+  TOK=null;try{sessionStorage.removeItem("kvbilde.tok")}catch{}
+  for(const e of await qAll())await qDel(e.id);
+  ST={email:"",folder:{name:defName()},fids:{},recent:[]};save();$("menu").hidden=true;msg("");renderAll()};
+$("fbtn").onclick=()=>{$("finput").value=ST.folder.name;$("fdlg").showModal();$("finput").select()};
+$("fdlg").addEventListener("close",()=>{if($("fdlg").returnValue!=="ok")return;const n=$("finput").value.replace(/[\u0000-\u001f]/g," ").trim().slice(0,80);if(!n||n===ST.folder.name)return;ST.folder={name:n};save();renderAll();msg(`Nye bilder lagres i «${n}».`)});
+window.addEventListener("online",()=>flush());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)flush()});
+
+// ---------- Oppstart ----------
+(async()=>{
+  renderAll();
+  try{const r=await fetch("/api/config",{cache:"no-store"});const j=r.ok?await r.json():{};CLIENT_ID=j.googleClientId||""}catch{}
+  if(!CLIENT_ID){$("setup").hidden=false;$("connect").hidden=true;$("cam").hidden=true;$("acct").hidden=true;return}
+  try{await loadGis();initClient()}catch{msg("Fikk ikke kontakt med Google. Sjekk nettet og last inn siden på nytt.",true)}
+  flush();
+})();
+</script>
+</body>

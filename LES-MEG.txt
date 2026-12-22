@@ -3,6 +3,7 @@ KVITTERINGSMAPPA – OPPSETT PÅ CLOUDFLARE WORKERS
 
 Innhold
   public/index.html   – nettsiden
+  public/ta-bilde/    – Ta bilde-appen (ta bilde og lagre i Google Drive)
   src/worker.js       – sender /api/... til serverfunksjonene
   src/functions/...   – innlogging (/api/auth/...) og AI-lesing (/api/ai)
   src/lib/core.js     – felles hjelpefunksjoner
@@ -54,5 +55,33 @@ BESKYTTELSE MOT MISBRUK
    - Høyst 2 samtidige AI-forespørsler per bruker (4 for alle testere til sammen).
    - Høyst 4 bilder per forespørsel.
    - Sett i tillegg en utgiftsgrense på platform.claude.com (Spend limits).
+
+TA BILDE-APPEN (valgfritt)
+==========================
+Adressen er din-adresse/ta-bilde/. Bildene går rett fra telefonen til brukerens
+egen Google Drive, aldri via serveren din. Den trenger en gratis Google-klient-ID.
+Navnene i Google Cloud endres av og til, så knappene kan hete litt annerledes.
+
+1. Gå til console.cloud.google.com og lag et nytt prosjekt, f.eks. «Kvitteringsmappa».
+2. APIs & Services → Library: søk opp «Google Drive API» og trykk Enable.
+3. Google Auth Platform (OAuth consent screen) → Get started:
+     App name: Kvitteringsmappa. Support email: din e-post. Audience: External.
+4. Data Access → Add or remove scopes: velg
+     .../auth/drive.file   (bare filer appen selv lager)
+     .../auth/userinfo.email
+5. Audience → Test users: legg til din egen og testernes Google-kontoer
+   (opptil 100 mens appen står i «Testing»).
+6. Clients → Create client → Web application.
+     Authorized JavaScript origins: adressen din, f.eks. https://test.dittnavn.workers.dev
+     (nøyaktig som i nettleseren, uten / til slutt). Redirect-adresser trengs ikke.
+7. Kopier Client ID (slutter på .apps.googleusercontent.com).
+8. Hos Cloudflare: Settings → Variables and Secrets → Add:
+     GOOGLE_CLIENT_ID = Client ID-en   (Text eller Secret)
+9. Åpne din-adresse/ta-bilde/ på telefonen og trykk «Koble til Google Drive».
+   Når appen er satt opp, viser også Kvitteringsmappa en lenke til den.
+
+Før alle kan bruke den (ikke bare testbrukere), må du publisere appen under
+Audience → Publish app. Google kan da be om personvernerklæring, en hjemmeside
+og bekreftelse av domenet. Det er enklere med et eget domene enn med workers.dev.
 
 API-nøkler skal ALDRI ligge i GitHub eller i index.html, bare i Cloudflare.

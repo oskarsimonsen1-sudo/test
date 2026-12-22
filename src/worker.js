@@ -10,6 +10,8 @@ export default {
     const { pathname } = new URL(request.url);
     try {
       if (pathname === "/api/ai") return await ai({ request, env, ctx, params: {} });
+      // Offentlig oppsett for Ta bilde-siden. Google-klient-ID-en er ikke hemmelig.
+      if (pathname === "/api/config") return json({ googleClientId: env.GOOGLE_CLIENT_ID || "" });
       const m = pathname.match(/^\/api\/auth\/([a-z]+)$/);
       if (m) return await auth({ request, env, ctx, params: { action: m[1] } });
       if (pathname.startsWith("/api/")) return json({ error: "not_found" }, 404);
