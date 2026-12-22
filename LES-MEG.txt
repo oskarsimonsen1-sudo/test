@@ -1,0 +1,107 @@
+KVITTERINGSMAPPA PÅ CLOUDFLARE – OPPSETT MED AI-LESING OG INNLOGGING
+====================================================================
+
+Mappen inneholder:
+  public/index.html                  – selve nettsiden
+  functions/api/ai.js                – lar AI (Claude) lese kvitteringer        → /api/ai
+  functions/api/auth/[action].js     – innlogging med engangskode på e-post     → /api/auth/start, verify, me, logout
+  lib/core.js                        – felles kode for innlogging og lagring
+  LES-MEG.txt                        – denne filen
+
+
+SLIK FUNGERER DET
+-----------------
+- Alle kan bruke siden og føre kvitteringer. Kvitteringene ligger bare i hver brukers egen nettleser.
+- AI-lesing krever innlogging: e-post → sekssifret kode på e-post → innlogget i 30 dager. Ingen passord.
+- Koden gjelder i 10 minutter og kan bare brukes én gang. Etter 5 feil forsøk må man be om ny kode.
+  Høyst 5 koder per time per e-postadresse.
+- Hver bruker kan få lest et begrenset antall kvitteringer per måned (standard 300).
+- Serveren lagrer ikke e-postadressen i klartekst – bare en kryptert nøkkel, engangskoden (kryptert)
+  og antall AI-lesinger denne måneden. Alt slettes automatisk etter en tid.
+
+
+DU TRENGER
+----------
+1. En konto på github.com (gratis).
+2. En konto på cloudflare.com (gratis).
+3. En API-nøkkel fra Anthropic: platform.claude.com → API Keys. Sett en utgiftsgrense der.
+4. En konto på resend.com (gratis nivå) for å sende e-post med kodene, og et eget domene
+   som er bekreftet hos Resend. Uten eget domene kan Resend bare sende til din egen e-post.
+
+
+STEG FOR STEG
+-------------
+1. RESEND
+   a. Lag konto. Under «Domains»: legg til domenet ditt og legg inn DNS-oppføringene Resend viser.
+   b. Under «API Keys»: lag en nøkkel som kan sende e-post.
+
+2. GITHUB
+   a. Lag et nytt repository (gjerne privat).
+   b. Velg «uploading an existing file» og dra inn HELE innholdet i denne mappen
+      (mappene public, functions og lib). Trykk «Commit changes».
+
+3. CLOUDFLARE – LAG SIDEN
+   a. Gå til «Workers & Pages» → «Create» → velg Pages → «Connect to Git», og velg repositoryet.
+   b. Byggeinnstillinger:
+        Framework preset:        None
+        Build command:           (la stå tomt)
+        Build output directory:  public
+   c. Trykk «Save and Deploy». Siden får en adresse som slutter på .pages.dev.
+
+4. CLOUDFLARE – LAGRING (KV)
+   a. Gå til «Storage & Databases» → «KV» → «Create» og lag et lager, f.eks. «kvitteringsmappa».
+   b. Gå til Pages-prosjektet → «Settings» → «Bindings» → «Add» → «KV namespace».
+      Variabelnavn: KV   (nøyaktig slik, med store bokstaver)
+      Velg lageret du nettopp laget.
+
+5. CLOUDFLARE – HEMMELIGHETER OG INNSTILLINGER
+   Pages-prosjektet → «Settings» → «Variables and Secrets». Legg til (velg «Secret» for nøklene):
+
+      ANTHROPIC_API_KEY = nøkkelen fra platform.claude.com            (Secret)
+      SESSION_SECRET    = lang, tilfeldig tekst, minst 40 tegn           (Secret)
+                          Lag den med en passordgenerator. Bytter du den, blir alle logget ut.
+      RESEND_API_KEY    = nøkkelen fra resend.com                        (Secret)
+      MAIL_FROM         = Kvitteringsmappa <kode@dittdomene.no>          (Text)
+
+      Valgfritt:
+      AI_MONTHLY_LIMIT  = maks kvitteringer per bruker per måned (standard 300)
+      AI_MODEL          = claude-sonnet-5-6 for mer nøyaktig, men dyrere lesing (standard claude-haiku-5-5)
+
+6. PUBLISER PÅ NYTT
+   Gå til «Deployments» og trykk «Retry deployment» (eller last opp en liten endring på GitHub),
+   så tas lagring og hemmeligheter i bruk.
+
+7. EGET DOMENE (valgfritt)
+   Pages-prosjektet → «Custom domains» → legg til domenet ditt.
+
+8. TEST
+   Åpne siden, last opp en kvittering, trykk «Logg inn» oppe til høyre, skriv e-posten din og koden
+   du får. Trykk så «Les med AI».
+
+
+GRATISPLANEN HOS CLOUDFLARE (sjekk gjeldende tall hos Cloudflare)
+-----------------------------------------------------------------
+- Hver gang du laster opp en endring til GitHub, bygges siden på nytt. Gratisplanen har en månedlig
+  grense for antall bygg som er langt høyere enn hos Netlify.
+- Selve nettsiden er gratis å vise. Serverfunksjonene har en daglig grense for antall forespørsler.
+- KV-lagringen har en daglig grense for antall skrivinger. Én innlogging bruker 2 skrivinger og
+  hver AI-forespørsel (opptil 4 kvitteringer) bruker 1. Det holder godt for en liten tjeneste.
+- Serverfunksjonene har kort tillatt prosessortid per forespørsel på gratisplanen. Derfor sender
+  siden høyst 4 bilder per AI-forespørsel. Ser du feil om «CPU», kan Workers Paid-planen hjelpe.
+
+
+TIPS UNDER UTVIKLING
+--------------------
+- Gjør endringene i Claude først, og last opp til GitHub når en versjon er klar.
+- Vil du teste uten å endre den ekte siden, legg endringene i en egen gren (branch) på GitHub.
+  Cloudflare lager da en egen testadresse for grenen.
+
+
+VIKTIG
+------
+- API-nøklene skal ALDRI ligge i index.html eller på GitHub – bare som «Secret» hos Cloudflare.
+- Sett en månedlig utgiftsgrense på platform.claude.com i tillegg til taket per bruker.
+- Du behandler e-postadresser, så siden trenger en personvernerklæring.
+- Vil du begrense hvor ofte noen kan be om koder fra samme IP-adresse, kan du legge inn en
+  regel under «Security» → «WAF» → «Rate limiting rules» for adressen /api/auth/start.
+- Menynavn hos Cloudflare, GitHub og Resend kan avvike litt fra det som står her.
