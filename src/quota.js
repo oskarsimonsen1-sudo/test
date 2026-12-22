@@ -1,4 +1,4 @@
-// Kvitteringsmappa – teller for AI-lesinger (Cloudflare Durable Object).
+// Oppgjort AI – tellere (Cloudflare Durable Object): AI-lesinger per bruker og innloggingsforsøk.
 // Én teller per bruker. Den håndterer én forespørsel om gangen, så kvoten kan ikke
 // overskrides med mange samtidige forespørsler. Lesinger reserveres FØR AI-en kalles.
 import { DurableObject } from "cloudflare:workers";
@@ -30,6 +30,19 @@ export class Quota extends DurableObject {
     const id = crypto.randomUUID();
     this.inflight.set(id, now);
     return { ok: true, id, used: n + count };
+  }
+
+  // Innloggingsforsøk: teller atomisk, så mange samtidige forsøk ikke slipper gjennom.
+  async attempt(max, windowMs) {
+    const now = Date.now();
+    const a = ((await this.ctx.storage.get("a")) || []).filter((t) => now - t < windowMs);
+    if (a.length >= max) return { ok: false, left: 0 };
+    a.push(now);
+    await this.ctx.storage.put("a", a);
+    return { ok: true, left: max - a.length };
+  }
+  async resetAttempts() {
+    await this.ctx.storage.delete("a");
   }
 
   // Meld forespørselen ferdig. refund > 0 gir lesingene tilbake når AI-kallet feilet.

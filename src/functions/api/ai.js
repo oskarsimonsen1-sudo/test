@@ -1,6 +1,6 @@
-// Kvitteringsmappa – serverfunksjon som lar nettsiden bruke Claude til å lese kvitteringer. Rute: /api/ai
+// Oppgjort AI – serverfunksjon som lar nettsiden bruke Claude til å lese kvitteringer. Rute: /api/ai
 // Miljøvariabler: ANTHROPIC_API_KEY, SESSION_SECRET. Valgfritt: TEST_PASSWORD og TEST_LIMIT (standard 200, delt av alle testere). Valgfritt: AI_MONTHLY_LIMIT (standard 300), AI_MODEL (standard claude-haiku-5-5).
-// Bindinger: KV og QUOTA (teller for AI-lesinger, se quota.js). Brukeren må være logget inn med kode på e-post.
+// Bindinger: KV og QUOTA (teller for AI-lesinger, se quota.js). Brukeren må være logget inn (kode på e-post eller testpassord).
 import { json, readSession, emailKey, month, sameOrigin, TESTER } from "../../lib/core.js";
 
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kvitteringsmappa</title>
-<meta name="claude:search" content="Kvitteringsmappa: et enkelt regnskap for prosjekter som utleie, enkeltpersonforetak og hobby, eller reiser, arrangementer og foreninger. Last opp kvitteringer som bilder eller PDF, la AI lese dato, beskrivelse, kategori og beløp, gå gjennom og godkjenn hver post, og last ned regnskapet som Excel eller PDF. Hvert prosjekt har egne kategorier som kan endres.">
+<title>Oppgjort AI</title>
+<meta name="claude:search" content="Oppgjort AI: et enkelt regnskap for prosjekter som utleie, enkeltpersonforetak og hobby, eller reiser, arrangementer og foreninger. Last opp kvitteringer som bilder eller PDF, la AI lese dato, beskrivelse, kategori og beløp, gå gjennom og godkjenn hver post, og last ned regnskapet som Excel eller PDF. Hvert prosjekt har egne kategorier som kan endres.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,13 +27,14 @@ button:disabled{opacity:.4;cursor:default}
 <body>
 
 <style>
+.aib{font:700 12px Inter,sans-serif;background:var(--mint);color:#0b0b0b;border:2px solid var(--ink);border-radius:6px;padding:1px 5px;margin-left:-4px;letter-spacing:.02em;align-self:center}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
 .logo{font:700 20px "Space Grotesk",sans-serif;display:flex;align-items:center;gap:10px}
 .logo i{width:22px;height:28px;background:var(--mint);border:2px solid var(--ink);border-radius:3px;display:block;clip-path:polygon(0 0,100% 0,100% 100%,83% 92%,66% 100%,50% 92%,33% 100%,16% 92%,0 100%)}
 </style>
 <header><div class="wrap">
-  <div class="logo"><i></i>Kvitteringsmappa</div>
+  <div class="logo"><i></i>Oppgjort<span class="aib">AI</span></div>
   <div class="hright"><nav class="hnav" id="hnav" aria-label="Veiledning"><a href="#slik-gjor-du" data-tab="slik-gjor-du">Slik gjør du</a><a href="#priser" data-tab="priser">Priser</a></nav><button class="hlog" id="hlogin" hidden>Logg inn</button><div class="hacct" id="hacct" hidden><button class="hlog ghost" id="hacctb" aria-haspopup="true" aria-expanded="false"></button><div class="hmenu" id="hmenu" hidden><p id="husage"></p><button class="ghost" id="hlogout">Logg ut</button></div></div></div>
 </div></header>
 
@@ -111,7 +112,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <section class="alert"><div class="wrap"><div class="alertbox" role="note">
   <span class="ai2" aria-hidden="true">!</span>
   <div><b>Filene lagres bare på denne enheten, ikke på nettsiden.</b> Sletter du nettleserdata, bytter enhet eller nettleser, eller nettleseren rydder selv, kan alt bli borte for godt. Vi kan ikke hente det tilbake. Last ned Excel eller PDF når du er ferdig, og ta vare på originalfilene.</div>
-  <div><b>Dette er ikke et regnskapsprogram.</b> Kvitteringsmappa er et hjelpemiddel for å sortere kvitteringer og gir ikke regnskaps- eller skatteråd. AI-en kan ta feil. Du er selv ansvarlig for å kontrollere tallene og for det du fører i skattemeldingen eller regnskapet.</div>
+  <div><b>Dette er ikke et regnskapsprogram.</b> Oppgjort AI er et hjelpemiddel for å sortere kvitteringer og gir ikke regnskaps- eller skatteråd. AI-en kan ta feil. Du er selv ansvarlig for å kontrollere tallene og for det du fører i skattemeldingen eller regnskapet.</div>
 </div></div></section>
 <section class="stepw"><div class="wrap"><ol class="steps" id="steps" aria-label="Fremgang for dette prosjektet"></ol></div></section>
 <style>
@@ -162,7 +163,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <details id="skipd" hidden style="flex-basis:100%;text-align:left"><summary>Vis filene det gjelder</summary><ul id="skipl" class="small"></ul></details>
     <button id="ai" hidden>Les med AI</button>
     <button class="ghost" id="aistop" hidden>Stopp</button>
-    <button class="ghost" id="aicfg" hidden>AI-innstillinger</button>
+    <button class="ghost" id="aicfg" hidden>Logg inn for AI-lesing</button>
     <p class="small" id="acct" hidden style="flex-basis:100%"></p>
   </div>
 </div></section>
@@ -339,7 +340,7 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
 </div></section>
 
 <section class="usp"><div class="wrap">
-  <h2>Hvorfor Kvitteringsmappa?</h2>
+  <h2>Hvorfor Oppgjort AI?</h2>
   <div class="uspg">
     <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Kvitteringene blir hos deg</b>Alt lagres bare i nettleseren din. Vi har ingen kopi av kvitteringene eller regnskapet ditt. Når AI-en leser en kvittering, sendes bildet bare for å bli lest, og det lagres ikke hos oss.</div>
     <div><span class="ui" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg></span><b>Lav pris, én gang</b>Gratis å føre selv. AI-lesing fra 99 kr for hele sesongen. Ingen abonnement, og ingenting fornyes automatisk.</div>
@@ -360,7 +361,6 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
       <p class="when">Gjennom hele året</p>
       <ul>
         <li>Ta bilde av kvitteringen med en gang du har handlet noe til prosjektet. Papirkvitteringer blekner.</li>
-        <li id="tbli" hidden><b>Tips:</b> Med <a href="/ta-bilde/">Ta bilde-appen</a> tar du bilde med ett trykk, og det lagres rett i en mappe i Google Drive. Legg den på hjemskjermen på telefonen.</li>
         <li>Legg alt i én mappe per prosjekt, for eksempel «Utleie 2026» eller «Hyttetur 2026», på mobilen, i Google Drive eller i iCloud.</li>
         <li>Lagre fakturaer du får som PDF i samme mappe.</li>
         <li>For innbetalinger, som husleie, salg eller egenandeler: ta et skjermbilde i nettbanken, eller før dem inn selv.</li>
@@ -428,55 +428,14 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
   <div class="warn strong">
     <div><b>Filene lagres bare lokalt</b>Kvitteringene og regnskapet lagres bare i nettleseren på enheten du bruker, ikke på nettsiden. Vi har ingen kopi og kan ikke hente noe tilbake. Sletter du nettleserdata, bytter enhet eller nettleser, eller nettleseren rydder selv (særlig Safari etter en uke uten bruk), kan alt bli borte. Gjør alt i én økt og last ned regnskapet til slutt.</div>
     <div><b>Ta vare på originalene</b>Siden er et arbeidsverktøy, ikke et arkiv. Behold mappen med bildene og PDF-ene. Skatteetaten og andre kan be om dokumentasjon i ettertid.</div>
-    <div><b>Ikke et regnskapsprogram</b>Kvitteringsmappa hjelper deg å sortere kvitteringer. Det er ikke et regnskapsprogram, og det gir ikke regnskaps- eller skatteråd. AI-en kan lese feil eller velge feil kategori.</div>
-    <div><b>Du har ansvaret for tallene</b>Du er selv ansvarlig for å kontrollere alt og for det du fører i skattemeldingen eller regnskapet. Kvitteringsmappa tar ikke ansvar for feil, tap eller krav som følger av bruken. Sjekk reglene hos Skatteetaten, eller spør en regnskapsfører.</div>
+    <div><b>Ikke et regnskapsprogram</b>Oppgjort AI hjelper deg å sortere kvitteringer. Det er ikke et regnskapsprogram, og det gir ikke regnskaps- eller skatteråd. AI-en kan lese feil eller velge feil kategori.</div>
+    <div><b>Du har ansvaret for tallene</b>Du er selv ansvarlig for å kontrollere alt og for det du fører i skattemeldingen eller regnskapet. Oppgjort AI tar ikke ansvar for feil, tap eller krav som følger av bruken. Sjekk reglene hos Skatteetaten, eller spør en regnskapsfører.</div>
   </div>
 </div></section>
 
 <section class="gcta"><div class="wrap"><a class="btn" href="#regnskap">Gå til prosjektet ditt</a></div></section>
 </div>
 
-<style>
-.f-hero{background:var(--field);color:var(--mintInk)}
-.f-hero .wrap{padding-top:40px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
-.f-hero h1{font-size:clamp(32px,5vw,52px)}
-.f-hero p{font-size:18px;max-width:54ch;margin:14px 0 0}
-.rate{display:grid;gap:10px}
-.rate div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:14px;align-items:center}
-.rate b{font:700 28px "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
-.rate span{font-size:15px}
-@media(max-width:760px){.f-hero .wrap{grid-template-columns:1fr}}
-.fsec{padding:36px 0 8px}
-.fsec h2{font-size:clamp(24px,3.5vw,34px);margin-bottom:6px}
-.fsec .lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
-.fields{display:grid;gap:12px}
-.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.field h3{margin:0;font:700 20px "Space Grotesk",sans-serif}
-.field .app{display:inline-block;margin-top:8px;font-size:13px;background:var(--card);border-radius:999px;padding:3px 10px}
-.field ul{margin:0;padding-left:20px;display:grid;gap:6px}
-.field .no{margin-top:10px;font-size:15px;color:#b3261e}
-@media(prefers-color-scheme:dark){.field .no{color:#ff8a80}}
-:root[data-theme=dark] .field .no{color:#ff8a80}:root[data-theme=light] .field .no{color:#b3261e}
-@media(max-width:760px){.field{grid-template-columns:1fr;gap:10px}}
-.vp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.vp>div{border-radius:14px;padding:18px 20px}
-.vp .yes{background:var(--field);color:var(--mintInk)}
-.vp .noo{background:var(--card)}
-.vp h3{margin:0 0 4px;font:700 20px "Space Grotesk",sans-serif}
-.vp p{margin:0 0 10px}
-.vp ul{margin:0;padding-left:20px;display:grid;gap:4px}
-@media(max-width:760px){.vp{grid-template-columns:1fr}}
-.ov{display:grid;gap:8px;max-width:640px}
-.ov div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
-.ov i{display:block;height:16px;background:var(--card);border-radius:8px;overflow:hidden}
-.ov i span{display:block;height:100%;background:#2bb673}
-.ov b{text-align:right;font-variant-numeric:tabular-nums}
-.nolist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;padding:0;list-style:none}
-.nolist li{background:var(--card);border-radius:12px;padding:12px 14px}
-.src{padding:28px 0 48px}
-.src .box{border-top:1px solid var(--line);padding-top:18px;font-size:15px;color:var(--mut);max-width:80ch}
-.src a{color:inherit}
-</style>
 <style>
 .p-hero{background:var(--field);color:var(--mintInk)}
 .p-hero .wrap{padding-top:40px;padding-bottom:36px}
@@ -577,7 +536,7 @@ button.th{padding:0;cursor:pointer;position:relative;overflow:visible}
   <details><summary>Hvordan betaler jeg?</summary><p>Betaling er ikke satt opp ennå. Planen er Vipps og kort.</p></details>
 </div></section>
 
-<section class="pnote"><div class="wrap">Prisene er foreløpige forslag og kan endres før lansering. Kvitteringsmappa gir en oversikt, ikke regnskaps- eller skatteråd.</div></section>
+<section class="pnote"><div class="wrap">Prisene er foreløpige forslag og kan endres før lansering. Oppgjort AI gir en oversikt, ikke regnskaps- eller skatteråd.</div></section>
 </div>
 
 <style>
@@ -606,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 
 <style>
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:30}
-.modal>div{background:var(--bg);color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:24px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal>div{background:var(--bg);color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:24px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
 .modal h2{font-size:24px;margin-bottom:10px;overflow-wrap:anywhere}
 .cat .tcl{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
 .newwarn{margin:0;font-size:13.5px;line-height:1.45;background:light-dark(#fff6dd,#2a2108);color:light-dark(#4a3500,#ffe3a3);border-left:4px solid #e0a100;border-radius:8px;padding:10px 12px}
@@ -643,8 +602,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
         <label style="display:grid;gap:4px;font-size:13px">Kode fra e-posten<input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="font-size:22px;letter-spacing:6px;max-width:220px"></label>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="lverify">Logg inn</button><button class="ghost" id="lresend">Send ny kode</button><button class="ghost" id="lback">Bytt e-post</button></div>
       </div>
-      <label id="akeyw" hidden style="display:grid;gap:4px;font-size:13px">Anthropic API-nøkkel<input id="akey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
-      <div id="keybtns" style="display:flex;gap:8px;flex-wrap:wrap"><button id="asave">Lagre</button><button class="ghost" id="aclear">Fjern</button></div>
+      <p id="lerr" role="alert" hidden style="margin:0;color:light-dark(#b42318,#ff8a80);font-size:14px"></p>
     
 </div></div>
 
@@ -653,7 +611,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
   <label style="display:grid;gap:4px;font-size:13px">Navn<input id="newpn" maxlength="60" placeholder="F.eks. Sokkelleilighet, Firmaet mitt eller Hyttetur 2026"></label>
   <fieldset class="tpick" id="newptypes"><legend>Hva slags prosjekt?</legend></fieldset>
   <p class="small" style="margin:0">Typen gir ferdige kategorier og hjelper AI-en å velge riktig. Du kan endre kategoriene etterpå.</p>
-  <p class="newwarn"><b>Husk:</b> Prosjektet og filene lagres bare i denne nettleseren, ikke på nettsiden. Kvitteringsmappa er ikke et regnskapsprogram, og du er selv ansvarlig for tallene du bruker.</p>
+  <p class="newwarn"><b>Husk:</b> Prosjektet og filene lagres bare i denne nettleseren, ikke på nettsiden. Oppgjort AI er ikke et regnskapsprogram, og du er selv ansvarlig for tallene du bruker.</p>
   <div class="mbtn"><button class="ghost" id="newpno">Avbryt</button><button id="newpyes">Opprett prosjekt</button></div>
 </div></div>
 
@@ -675,7 +633,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 
 <div class="toast" id="toast"><span>Posten er slettet</span><button id="undo">Angre</button></div>
 
-<footer><div class="wrap">Kvitteringsmappa er ikke et regnskapsprogram og gir ikke regnskaps- eller skatteråd. Filene lagres bare i nettleseren din, ikke på nettsiden. Du er selv ansvarlig for tallene du bruker i skattemeldingen eller regnskapet. Sjekk gjeldende regler hos Skatteetaten.</div></footer>
+<footer><div class="wrap">Oppgjort AI er ikke et regnskapsprogram og gir ikke regnskaps- eller skatteråd. Filene lagres bare i nettleseren din, ikke på nettsiden. Du er selv ansvarlig for tallene du bruker i skattemeldingen eller regnskapet. Sjekk gjeldende regler hos Skatteetaten.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -730,8 +688,7 @@ ${t.rules}
 const stdCats=t=>ptype(t).cats.map(([n,dir])=>({n,dir}));
 const catsOf=p=>p&&Array.isArray(p.cats)&&p.cats.length?p.cats:stdCats(p&&p.type);
 const cleanCat=v=>String(v??"").replace(/[\u0000-\u001f\u007f"\\]/g," ").replace(/\s+/g," ").trim().slice(0,40);
-const OLD={Oppussing:"Vedlikehold",Leieinntekt:"Leieinntekter","Annen inntekt":"Leieinntekter"};
-const fixCat=(p,c)=>{const cs=catsOf(p);return cs.some(x=>x.n===c)?c:(cs.some(x=>x.n===OLD[c])?OLD[c]:fallbackCat(cs))};
+const fixCat=(p,c)=>{const cs=catsOf(p);return cs.some(x=>x.n===c)?c:fallbackCat(cs)};
 const kindIn=(p,c)=>(catsOf(p).find(x=>x.n===c)||{dir:"ut"}).dir;
 const kind=c=>kindIn(S,c);
 const catOpts=(p,sel)=>catsOf(p).map(c=>`<option${c.n===sel?" selected":""}>${esc(c.n)}</option>`).join("");
@@ -741,14 +698,16 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const uid=()=>Math.random().toString(36).slice(2,9);
 let ALL={props:[]},S=null,last=null,tt;
-const KEY="kvitteringsmappa.v2",OLDKEY="kvitteringsmappa.v1",MAX=1000,PAGE=50;let shown=PAGE;
+const KEY="oppgjort.v1",MAX=1000,PAGE=50;let shown=PAGE;
 const $=id=>document.getElementById(id);
 function status(t){$("status").textContent=t}
 const strip=()=>({props:ALL.props.map(p=>({...p,items:p.items.map(({thumb,...r})=>r)}))});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(strip()))}catch(e){status("Nettleseren har ikke plass til å lagre alt.")}};
+const saveNow=()=>{clearTimeout(saveT);saveT=null;try{localStorage.setItem(KEY,JSON.stringify(strip()))}catch(e){status("Nettleseren har ikke plass til å lagre alt.")}};
+let saveT=null;const save=()=>{clearTimeout(saveT);saveT=setTimeout(saveNow,400)};
+addEventListener("pagehide",()=>{if(saveT)saveNow()});document.addEventListener("visibilitychange",()=>{if(document.hidden&&saveT)saveNow()});
 
 // Miniatyrbilder i IndexedDB (tåler mange flere enn localStorage)
-const idb=new Promise(r=>{try{const q=indexedDB.open("kvitteringsmappa",2);q.onupgradeneeded=()=>{const d=q.result;for(const n of["t","f"])if(!d.objectStoreNames.contains(n))d.createObjectStore(n)};q.onsuccess=()=>{const d=q.result;d.onversionchange=()=>d.close();r(d)};q.onerror=()=>r(null);q.onblocked=()=>status("Bildene venter: lukk andre faner eller vinduer der Kvitteringsmappa er åpen, så vises de.")}catch(e){r(null)}});
+const idb=new Promise(r=>{try{const q=indexedDB.open("oppgjort",2);q.onupgradeneeded=()=>{const d=q.result;for(const n of["t","f"])if(!d.objectStoreNames.contains(n))d.createObjectStore(n)};q.onsuccess=()=>{const d=q.result;d.onversionchange=()=>d.close();r(d)};q.onerror=()=>r(null);q.onblocked=()=>status("Bildene venter: lukk andre faner eller vinduer der Oppgjort AI er åpen, så vises de.")}catch(e){r(null)}});
 const dbq=()=>Promise.race([idb,new Promise(r=>setTimeout(()=>r(null),4000))]);
 async function putThumb(id,t){const d=await dbq();if(!d||!t)return;try{d.transaction("t","readwrite").objectStore("t").put(t,id)}catch(e){}}
 async function putFile(id,b){const d=await dbq();if(!d||!b)return false;return new Promise(r=>{const to=setTimeout(()=>r(false),15000);try{const tx=d.transaction("f","readwrite");tx.objectStore("f").put(b,id);tx.oncomplete=()=>{clearTimeout(to);r(true)};tx.onerror=tx.onabort=()=>{clearTimeout(to);r(false)}}catch(e){clearTimeout(to);r(false)}})}
@@ -769,7 +728,7 @@ function summary(){if(!S){updAI();return}
   const max=Math.max(1,...Object.values(by));
   const keys=catsOf(S).map(c=>c.n).filter(c=>by[c]);
   $("bars").innerHTML=keys.length?keys.map(c=>`<div class="bar ${kind(c)}"><span>${esc(c)}</span><div class="t"><span style="width:${(by[c]/max*100).toFixed(1)}%"></span></div><span class="v">${kr(by[c])}</span></div>`).join(""):'<p class="small">Ingen poster ennå.</p>';
-  const open=ALL.props.filter(p=>!p.sample).reduce((n,p)=>n+p.items.filter(i=>!i.ok).length,0);
+  const open=ALL.props.reduce((n,p)=>n+p.items.filter(i=>!i.ok).length,0);
   $("finwarn").hidden=!open;$("finwarn").textContent=open?`${open===1?"1 post":open+" poster"} er ikke godkjent ennå. Du kan laste ned likevel.`:"";
   save();updAI();renderSteps();renderCheck();
 }
@@ -825,10 +784,11 @@ $("rows").addEventListener("click",e=>{
   if(e.target.closest("[data-more]")){shown+=PAGE;render();return}
   if(e.target.closest("[data-all]")){shown=1e9;render();return}
   if(e.target.closest("[data-open]")){$("vonly").checked=false;openViewer(item(e.target).id);return}
-  if(!e.target.closest("[data-del]"))return;const it=item(e.target);
-  last={it,idx:S.items.indexOf(it)};S.items=S.items.filter(i=>i!==it);render();
-  $("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",6000)});
-$("undo").onclick=()=>{if(last){S.items.splice(last.idx,0,last.it);last=null;render()}$("toast").style.display="none"};
+  if(!e.target.closest("[data-del]"))return;delItem(item(e.target));render()});
+// Slett med angre: bildet fjernes fra lagringen først når angre-tiden er ute
+function commitDel(){if(last){FILES.delete(last.it.id);delFiles([last.it.id]);last=null}clearTimeout(tt);$("toast").style.display="none"}
+function delItem(it){commitDel();last={it,p:S,idx:S.items.indexOf(it)};S.items=S.items.filter(i=>i!==it);$("toast").style.display="flex";tt=setTimeout(commitDel,6000)}
+$("undo").onclick=()=>{clearTimeout(tt);if(last){last.p.items.splice(last.idx,0,last.it);last=null;render()}$("toast").style.display="none"};
 
 // Bilder og PDF
 const isPdf=f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name);
@@ -836,7 +796,6 @@ const isHeic=f=>/^image\/hei[cf]/.test(f.type)||/\.hei[cf]$/i.test(f.name);
 let heicLib=null;
 function loadHeic(){return heicLib||(heicLib=new Promise((res,rej)=>{const sc=document.createElement("script");
   sc.src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";sc.onload=()=>window.heic2any?res(window.heic2any):rej();sc.onerror=()=>{heicLib=null;rej()};document.head.append(sc)}))}
-let heicMod=null,heicNew=true;
 // Rask innlesing: dekod i bakgrunnen og tegn rett i redusert størrelse
 async function fastCanvas(file,max){
   if(window.createImageBitmap){try{const bm=await createImageBitmap(file,{imageOrientation:"from-image"});
@@ -852,7 +811,6 @@ async function heicCanvas(f,max,slot=0){let bm=null;
     const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(bm,0,0,c.width,c.height);bm.close?.();return c}
   const j=await heicToJpg(f);return fastCanvas(j,max)}
 async function heicToJpg(f){let out=null;
-  if(heicNew)try{const m=await(heicMod||(heicMod=import("https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/csp/heic-to.js")));out=await m.heicTo({blob:f,type:"image/jpeg",quality:.9})}catch(e){if(!heicMod||String(e).includes("import"))heicNew=false}
   if(!out)try{const conv=await loadHeic();out=await conv({blob:f,toType:"image/jpeg",quality:.9});if(Array.isArray(out))out=out[0]}catch(e){}
   if(!out)out=await toBlob(await imgCanvas(f,4000));
   return new File([out],f.name.replace(/\.hei[cf]$/i,"")+".jpg",{type:"image/jpeg",lastModified:f.lastModified})}
@@ -866,10 +824,6 @@ function imgCanvas(file,max){return new Promise((res,rej)=>{const u=URL.createOb
   im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
     c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};
   im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
-async function thumb(f){try{
-  if(isPdf(f))return window.pdfjsLib?(await pdfCanvas(f,240)).toDataURL("image/jpeg",.7):null;
-  if(f.type.startsWith("image/"))return(await imgCanvas(f,240)).toDataURL("image/jpeg",.7);
-}catch(e){}return null}
 const small=c=>{const s=Math.min(1,240/Math.max(c.width,c.height)),k=document.createElement("canvas");k.width=Math.round(c.width*s);k.height=Math.round(c.height*s);k.getContext("2d").drawImage(c,0,0,k.width,k.height);return k.toDataURL("image/jpeg",.7)};
 const toBlob=c=>new Promise(r=>c.toBlob(r,"image/jpeg",.85));
 const PDF_PAGES=5;
@@ -884,8 +838,8 @@ async function aiBlobs(it,cap=PDF_PAGES){const f=await getFile(it);if(!f)return 
   finally{pdf.destroy()}
   return out.length?out:null}
 async function aiBlob(it){const f=await getFile(it);if(!f)return null;
-  if(it.pdf)return window.pdfjsLib?toBlob(await pdfCanvas(f,1500)):null;
-  if(LIM.maxEdge){if(it.pdf)return window.pdfjsLib?toBlob(await pdfCanvas(f,LIM.maxEdge)):null;return toBlob(await imgCanvas(f,LIM.maxEdge))}
+  if(it.pdf)return window.pdfjsLib?toBlob(await pdfCanvas(f,LIM.maxEdge||1500)):null;
+  if(LIM.maxEdge)return toBlob(await imgCanvas(f,LIM.maxEdge));
   if(LIM.mediaTypes.includes(f.type)&&f.size<=LIM.maxInputBytes)return f;
   return toBlob(await imgCanvas(f,1800));}
 
@@ -904,7 +858,7 @@ async function addFiles(files){
   // Flere filer behandles samtidig; HEIC dekodes i egne arbeidstråder og krympes direkte
   const C=Math.min(4,Math.max(2,(navigator.hardwareConcurrency||4)-1)),nHeic=files.filter(isHeic).length;let next=0,done=0;
   if(nHeic)status(`Gjør klar til å lese ${nHeic} iPhone-bilder (HEIC) …`);
-  const one=async(f0,slot)=>{let f=f0,bad=false,canvas=null,t=null,keep=null,file=f0;const fsig=sig(f0),id=uid(),pdf=isPdf(f0);
+  const one=async(f0,slot)=>{let bad=false,canvas=null,t=null,keep=null,file=f0;const fsig=sig(f0),id=uid(),pdf=isPdf(f0);
     try{
       if(isHeic(f0)){try{canvas=await heicCanvas(f0,1800,slot);heicOk++}catch(e){heicFail.push(f0.name);bad=true}}
       if(bad)keep=f0;
@@ -912,7 +866,7 @@ async function addFiles(files){
       else{canvas=canvas||await fastCanvas(f0,1800);t=small(canvas);keep=await toBlob(canvas);if(isHeic(f0))file=new File([keep],f0.name.replace(/\.hei[cf]$/i,"")+".jpg",{type:"image/jpeg",lastModified:f0.lastModified})}
     }catch(e){}
     FILES.set(id,file);putThumb(id,t);const hasFile=await putFile(id,keep);if(!hasFile)storeFail++;
-    S.items.push({id,date:"",desc:f0.name.replace(/\.[^.]+$/,""),cat:"Andre kostnader",amount:0,thumb:t,pdf,hasFile,fname:f0.name,fsig,bad});
+    S.items.push({id,date:"",desc:f0.name.replace(/\.[^.]+$/,""),cat:fallbackCat(catsOf(S)),amount:0,thumb:t,pdf,hasFile,fname:f0.name,fsig,bad});
     done++;if(done%3===0||done===files.length)status(`Leser inn ${done} av ${files.length}${nHeic?` (${nHeic} iPhone-bilder gjøres om)`:""} …`)};
   await Promise.all(Array.from({length:Math.min(C,files.length)},(_,slot)=>(async()=>{while(next<files.length){const f=files[next++];await one(f,slot)}})()));
   showSkipped(unsupported,heicFail,dupNames);
@@ -963,7 +917,6 @@ async function runAI(only){
       else if(c==="session_expired")msg="Du må logge inn på nytt.";
       else if(c==="login_required"){if(SRV){SRV.valid=false;aiCfgUI()}msg="Du må logge inn for å bruke AI-lesing.";openLogin()}
       else if(c==="quota")msg="Du har brukt opp AI-lesingene for denne måneden. Resten kan fylles ut manuelt.";
-      else if(c==="bad_key")msg="API-nøkkelen ble avvist. Sjekk den under «AI-innstillinger».";
       else if(c==="not_configured")msg="AI er ikke satt opp på serveren ennå.";
       else{if(c==="image_rejected"||c==="refused")use.forEach(i=>i.aiDone=true);fail+=use.length}
     }
@@ -975,10 +928,8 @@ async function runAI(only){
   status((ok?`AI fylte ut ${nk(ok)}. Listen viser nå disse (Status: Fylt ut av AI). Grønne felt er forslag – sjekk dem. `:"")+(fail?`${fail} kunne ikke leses. `:"")+msg);
 }
 $("ai").onclick=()=>runAI();$("aistop").onclick=()=>ctl&&ctl.abort();
-// AI utenfor Claude: egen serverfunksjon (/api/ai) eller egen API-nøkkel
+// AI utenfor Claude: serverfunksjonen /api/ai
 const API_LIM={maxCount:4,maxInputBytes:4e6,mediaTypes:["image/jpeg","image/png","image/webp","image/gif"],maxEdge:1568};
-const KEYK="kvitteringsmappa.key";
-const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},lsSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 let MODE="",SRV=null;
 const b64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(b)});
 function parseJson(t){try{return JSON.parse(t)}catch(e){}const m=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(m)try{return JSON.parse(m[1])}catch(e){}
@@ -991,45 +942,45 @@ async function srvPost(body,signal){const data=JSON.stringify(body);
     await new Promise(res=>setTimeout(res,800+t*400+Math.random()*600));if(signal?.aborted)throw{name:"AbortError"}}}
 const apiBackend={json:async(prompt,{images,signal,groups,proj})=>{
   const imgs=await Promise.all([...images].map(async b=>({media_type:b.type||"image/jpeg",data:await b64(b)})));let r;
-  try{r=MODE==="server"
-    ?await srvPost({images:imgs,groups,proj},signal)
-    :await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal,headers:{"content-type":"application/json","x-api-key":lsGet(KEYK),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:"claude-haiku-5-5",max_tokens:2000,messages:[{role:"user",content:[...imgs.map(i=>({type:"image",source:{type:"base64",...i}})),{type:"text",text:prompt}]}]})})}
+  try{r=await srvPost({images:imgs,groups,proj},signal)}
   catch(e){fail(e&&e.name==="AbortError"?"cancelled":"upstream_error")}
   const j=await r.json().catch(()=>({}));
-  if(r.status===401||(MODE==="key"&&r.status===403))fail(MODE==="server"?"login_required":"bad_key");
+  if(r.status===401)fail("login_required");
   if(r.status===429)fail(j.error==="quota"?"quota":"rate_limited");
-  if(MODE==="server"&&SRV&&j.used!=null){SRV.used=j.used;aiCfgUI()}
+  if(SRV&&j.used!=null){SRV.used=j.used;aiCfgUI()}
   if(r.status===503&&j.error==="not_configured")fail("not_configured");
   if(r.status===503&&j.error==="storage_unavailable")fail("rate_limited");
   if(!r.ok)fail("upstream_error");
-  const text=MODE==="server"?j.text:(j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("");
-  return parseJson(String(text||""))}};
+  return parseJson(String(j.text||""))}};
 const locked=()=>MODE==="server"&&SRV&&SRV.login&&!SRV.valid;
 let lgEmail="";
-function aiCfgUI(){if(MODE!=="server"&&MODE!=="key")return;const srv=MODE==="server";
-  $("aicfg").hidden=srv&&SRV.valid;$("aicfg").textContent=srv?"Logg inn for AI-lesing":"AI-innstillinger";
-  const pw=srv&&!!SRV.pw,mail=srv&&SRV.mail!==false;
-  $("aitext").textContent=srv?(mail?"Logg inn med e-postadressen din for å bruke AI-lesing. Du får en engangskode på e-post – ingen passord."+(pw?" Har du fått et testpassord, kan du bruke det i stedet.":""):"Skriv inn testpassordet du har fått for å bruke AI-lesing."):"Til testing: lim inn din egen API-nøkkel fra Anthropic (platform.claude.com). Den lagres bare i denne nettleseren og sendes direkte til Anthropic. Ikke bruk dette når andre skal bruke siden – sett opp serverfunksjonen i stedet.";
-  $("lg1").hidden=!srv||!mail||!!lgEmail;$("lgpw").hidden=!pw||!!lgEmail;$("lpwl").textContent=mail?"Har du fått et testpassord?":"Testpassord";$("lg2").hidden=!srv||!lgEmail;$("akeyw").hidden=srv;$("keybtns").hidden=srv;$("akey").value=lsGet(KEYK);
-  $("acct").hidden=!(srv&&SRV.valid);
-  $("hlogin").hidden=!(srv&&!SRV.valid);$("hacct").hidden=!(srv&&SRV.valid);
-  if(srv&&SRV.valid){$("hacctb").innerHTML=`<span class="em">${esc(SRV.email||"Konto")}</span><span class="ko">Konto</span>`;$("hacctb").title=SRV.email||"";$("husage").textContent=`Logget inn som ${SRV.email||""}. Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger ${SRV.tester?"for alle testere ":""}denne måneden.`}
-  if(srv&&SRV.valid)$("acct").innerHTML=`Logget inn som <b>${esc(SRV.email||"")}</b> · Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger ${SRV.tester?"for alle testere ":""}denne måneden · <button type="button" id="lout" style="all:unset;cursor:pointer;text-decoration:underline">Logg ut</button>`}
+function aiCfgUI(){if(MODE!=="server")return;
+  $("aicfg").hidden=SRV.valid;
+  const pw=!!SRV.pw,mail=SRV.mail!==false;
+  $("aitext").textContent=mail?"Logg inn med e-postadressen din for å bruke AI-lesing. Du får en engangskode på e-post – ingen passord."+(pw?" Har du fått et testpassord, kan du bruke det i stedet.":""):"Skriv inn testpassordet du har fått for å bruke AI-lesing.";
+  $("lg1").hidden=!mail||!!lgEmail;$("lgpw").hidden=!pw||!!lgEmail;$("lpwl").textContent=mail?"Har du fått et testpassord?":"Testpassord";$("lg2").hidden=!lgEmail;
+  $("acct").hidden=!SRV.valid;
+  $("hlogin").hidden=SRV.valid;$("hacct").hidden=!SRV.valid;
+  if(SRV.valid){$("hacctb").innerHTML=`<span class="em">${esc(SRV.email||"Konto")}</span><span class="ko">Konto</span>`;$("hacctb").title=SRV.email||"";$("husage").textContent=`Logget inn som ${SRV.email||""}. Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger ${SRV.tester?"for alle testere ":""}denne måneden.`}
+  if(SRV.valid)$("acct").innerHTML=`Logget inn som <b>${esc(SRV.email||"")}</b> · Brukt ${+SRV.used||0} av ${+SRV.limit||0} AI-lesinger ${SRV.tester?"for alle testere ":""}denne måneden · <button type="button" id="lout" style="all:unset;cursor:pointer;text-decoration:underline">Logg ut</button>`}
+const lerr=t=>{$("lerr").textContent=t||"";$("lerr").hidden=!t};
 const post=(u,b)=>fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b||{})}).then(async r=>({ok:r.ok,status:r.status,j:await r.json().catch(()=>({}))})).catch(()=>({ok:false,status:0,j:{}}));
 const AUTHMSG={bad_email:"Sjekk e-postadressen.",wait:"Vent et halvt minutt før du ber om en ny kode.",too_many:"Du har bedt om mange koder. Prøv igjen om en time.",mail_failed:"Klarte ikke å sende e-posten. Prøv igjen senere.",not_configured:"Innlogging er ikke satt opp på serveren ennå.",expired:"Koden er utløpt eller allerede brukt. Be om en ny kode.",too_many_tries:"For mange feil forsøk. Be om en ny kode.",forbidden:"Forespørselen ble avvist."};
 async function refreshSrv(){try{const r=await fetch("/api/ai",{cache:"no-store"});const j=await r.json();if(j&&j.ready)SRV=j}catch(e){}}
 async function sendCode(email){$("lsend").disabled=$("lresend").disabled=true;const r=await post("/api/auth/start",{email});$("lsend").disabled=$("lresend").disabled=false;
-  if(!r.ok){status(AUTHMSG[r.j.error]||"Noe gikk galt. Prøv igjen.");return}
-  lgEmail=String(email).trim().toLowerCase();$("lg2t").textContent=`Vi har sendt en sekssifret kode til ${lgEmail}. Den gjelder i 10 minutter. Sjekk søppelpost hvis den ikke kommer.`;aiCfgUI();$("lcode").value="";$("lcode").focus();status("")}
+  if(!r.ok){lerr(AUTHMSG[r.j.error]||"Noe gikk galt. Prøv igjen.");return}
+  lerr("");vTried="";lgEmail=String(email).trim().toLowerCase();$("lg2t").textContent=`Vi har sendt en sekssifret kode til ${lgEmail}. Den gjelder i 10 minutter. Sjekk søppelpost hvis den ikke kommer.`;aiCfgUI();$("lcode").value="";$("lcode").focus()}
 $("lsend").onclick=()=>{const e=$("lemail").value.trim();if(!e){$("lemail").focus();return}sendCode(e)};
 $("lemail").addEventListener("keydown",e=>{if(e.key==="Enter")$("lsend").click()});
 $("lresend").onclick=()=>sendCode(lgEmail);
-$("lback").onclick=()=>{lgEmail="";aiCfgUI();$("lemail").focus()};
-$("lverify").onclick=async()=>{const code=$("lcode").value.replace(/\D/g,"");if(code.length!==6){status("Koden har seks siffer.");$("lcode").focus();return}
-  if($("lverify").disabled)return;$("lverify").disabled=true;const r=await post("/api/auth/verify",{email:lgEmail,code});$("lverify").disabled=false;
-  if(!r.ok){status(r.j.error==="wrong_code"?`Feil kode.${r.j.left>0?` Du har ${r.j.left} forsøk igjen.`:""}`:AUTHMSG[r.j.error]||"Noe gikk galt. Prøv igjen.");$("lcode").select();return}
-  await refreshSrv();lgEmail="";closeLogin();aiCfgUI();updAI();status("Du er logget inn. Du kan nå lese kvitteringer med AI.")};
+$("lback").onclick=()=>{lgEmail="";lerr("");aiCfgUI();$("lemail").focus()};
+// Samme kode sjekkes bare én gang (koden sendes også automatisk når seks siffer er skrevet)
+let vTried="";
+$("lverify").onclick=async()=>{const code=$("lcode").value.replace(/\D/g,"");if(code.length!==6){lerr("Koden har seks siffer.");$("lcode").focus();return}
+  if(code===vTried)return;vTried=code;
+  if($("lverify").disabled)return;$("lverify").disabled=true;const r=await post("/api/auth/verify",{email:lgEmail,code});$("lverify").disabled=false;if(!r.ok&&(r.status===0||r.status>=500))vTried="";
+  if(!r.ok){lerr(r.j.error==="wrong_code"?`Feil kode.${r.j.left>0?` Du har ${r.j.left} forsøk igjen.`:""}`:AUTHMSG[r.j.error]||"Noe gikk galt. Prøv igjen.");$("lcode").select();return}
+  await refreshSrv();lgEmail="";lerr("");closeLogin();aiCfgUI();updAI();status("Du er logget inn. Du kan nå lese kvitteringer med AI.")};
 $("lpwgo").onclick=async()=>{const pw=$("lpw").value;const er=$("lpwerr");if(!pw){$("lpw").focus();return}
   if($("lpwgo").disabled)return;$("lpwgo").disabled=true;er.hidden=true;const r=await post("/api/auth/password",{password:pw});$("lpwgo").disabled=false;
   if(!r.ok){er.textContent=r.j.error==="wrong_password"?`Feil passord.${r.j.left>0&&r.j.left<=5?` Du har ${r.j.left} forsøk igjen.`:""}`:r.j.error==="too_many_tries"?"For mange feil forsøk. Prøv igjen om en time.":AUTHMSG[r.j.error]||"Noe gikk galt. Prøv igjen.";er.hidden=false;$("lpw").select();return}
@@ -1037,23 +988,21 @@ $("lpwgo").onclick=async()=>{const pw=$("lpw").value;const er=$("lpwerr");if(!pw
 $("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lpwgo").click()});
 $("lcode").addEventListener("keydown",e=>{if(e.key==="Enter")$("lverify").click()});
 $("lcode").addEventListener("input",e=>{if(e.target.value.replace(/\D/g,"").length===6)$("lverify").click()});
-$("acct").addEventListener("click",async e=>{if(e.target.id!=="lout")return;await post("/api/auth/logout");SRV.valid=false;SRV.email=null;aiCfgUI();updAI();status("Du er logget ut.")});
+async function logout(){$("hmenu").hidden=true;await post("/api/auth/logout");SRV.valid=false;SRV.email=null;aiCfgUI();updAI();status("Du er logget ut.")}
+$("acct").addEventListener("click",e=>{if(e.target.id==="lout")logout()});
 let lpPrev=null;
-function openLogin(){lpPrev=document.activeElement;$("lpwerr").hidden=true;$("lmt").textContent=MODE==="server"?"Logg inn":"AI-innstillinger";$("aipanel").hidden=false;(MODE==="server"?(lgEmail?$("lcode"):SRV.mail===false?$("lpw"):$("lemail")):$("akey")).focus()}
+function openLogin(){if(MODE!=="server"||!SRV)return;lpPrev=document.activeElement;$("lpwerr").hidden=true;lerr("");$("aipanel").hidden=false;(lgEmail?$("lcode"):SRV.mail===false?$("lpw"):$("lemail")).focus()}
 function closeLogin(){$("aipanel").hidden=true;lpPrev?.focus?.()}
 $("aicfg").onclick=openLogin;$("hlogin").onclick=openLogin;$("lmclose").onclick=closeLogin;
 $("aipanel").addEventListener("click",e=>{if(e.target.id==="aipanel")closeLogin()});
 $("aipanel").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeLogin()}});
 $("hacctb").onclick=e=>{e.stopPropagation();const open=$("hmenu").hidden;$("hmenu").hidden=!open;$("hacctb").setAttribute("aria-expanded",String(open))};
 document.addEventListener("click",e=>{if(!$("hmenu").hidden&&!e.target.closest("#hacct")){$("hmenu").hidden=true;$("hacctb").setAttribute("aria-expanded","false")}});
-$("hlogout").onclick=async()=>{$("hmenu").hidden=true;await post("/api/auth/logout");SRV.valid=false;SRV.email=null;aiCfgUI();updAI();status("Du er logget ut.")};
-$("asave").onclick=()=>{lsSet(KEYK,$("akey").value.trim());AIS=lsGet(KEYK)?apiBackend:null;LIM=API_LIM;closeLogin();updAI();status(AIS?"API-nøkkelen er lagret i denne nettleseren.":"Ingen API-nøkkel lagret.")};
-$("aclear").onclick=()=>{lsSet(KEYK,"");$("akey").value="";AIS=null;updAI();status("API-nøkkelen er fjernet.")};
+$("hlogout").onclick=logout;
 (async()=>{
   if(window.claude){const s=await window.claude.use?.("sample").catch(()=>null);if(s){const l=await s.limits().catch(()=>null);if(l&&l.images){AIS=s;LIM=l.images;MODE="claude";updAI()}}return}
   if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch("/api/ai",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&j.ready){MODE="server";SRV=j;AIS=apiBackend;LIM=API_LIM;updAI();aiCfgUI();return}}}catch(e){}
-  MODE="key";if(lsGet(KEYK)){AIS=apiBackend;LIM=API_LIM}updAI();aiCfgUI();
 })();
 
 for(const id of["file","dir"])$(id).addEventListener("change",e=>{addFiles([...e.target.files]);e.target.value=""});
@@ -1062,12 +1011,11 @@ dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("on")});
 dz.addEventListener("dragleave",()=>dz.classList.remove("on"));
 dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("on");addFiles([...e.dataTransfer.files])});
 $("blank").onclick=()=>{
-  const id=uid();S.items.push({id,date:today(),desc:"",cat:"Andre kostnader",amount:0});pinId=id;
+  const id=uid();S.items.push({id,date:today(),desc:"",cat:fallbackCat(catsOf(S)),amount:0});pinId=id;
   $("q").value="";$("fk").value="";$("fs").value="";shown=PAGE;render();
   const row=document.querySelector(`#rows .row[data-id="${id}"]`);
   if(matchMedia("(max-width:760px)").matches){$("vonly").checked=false;openViewer(id);$("vdesc").focus()}
   else if(row){row.scrollIntoView({block:"center",behavior:"smooth"});row.querySelector(".ds").focus({preventScroll:true})}};
-$("reset").onclick=()=>{const ids=S.items.map(i=>i.id);ids.forEach(id=>FILES.delete(id));delFiles(ids);S.items=[];status("");render()};
 $("q").addEventListener("input",()=>{shown=PAGE;render()});$("fs").addEventListener("change",()=>{shown=PAGE;render()});$("fk").addEventListener("change",()=>{shown=PAGE;render()});
 function fillCats(){const f=$("fk").value;$("fk").innerHTML='<option value="">Alle kategorier</option>'+catOpts(S,f);if(![...$("fk").options].some(o=>o.value===f))$("fk").value="";$("vcat").innerHTML=catOpts(S)}
 addEventListener("claude:export",e=>e.detail.setRows("#rows",(S?S.items:[]).map(i=>({Prosjekt:S.name,Dato:i.date,Beskrivelse:i.desc,Kategori:i.cat,Beløp:i.amount,Status:i.ok?"Godkjent":"Ikke godkjent"}))));
@@ -1129,8 +1077,8 @@ function markTabs(){const t=curTab();document.querySelectorAll("#tablist [data-t
 function route(){if(location.hash==="#regnskap"&&!ALL.props.length){history.replaceState(null,"","#slik-gjor-du");setTimeout(openNew,0)}
   const t=curTab(),p=ALL.props.find(x=>"e-"+x.id===t);
   $("tab-guide").hidden=!!p||t==="priser";$("tab-priser").hidden=t!=="priser";$("tab-regnskap").hidden=!p;
-  if(p&&p!==S){if(!$("viewer").hidden)closeV();S=p;$("q").value="";$("fk").value="";$("fs").value="";shown=PAGE;status("");$("skipd").hidden=true;last=null}
-  if(p){$("pname").textContent=p.name||"Uten navn";$("ptype").textContent=ptype(p.type).label;fillCats();editName(false);pdelArm(false);render()}
+  if(p&&p!==S){if(!$("viewer").hidden)closeV();S=p;$("q").value="";$("fk").value="";$("fs").value="";shown=PAGE;status("");$("skipd").hidden=true;commitDel()}
+  if(p){$("pname").textContent=p.name||"Uten navn";$("ptype").textContent=ptype(p.type).label;fillCats();editName(false);render()}
   markTabs()}
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 $("tablist").addEventListener("click",e=>{if(e.target.closest("#addp"))openNew()});
@@ -1150,7 +1098,6 @@ $("prename").onclick=()=>editName(true);
 $("pcancel").onclick=()=>editName(false);
 $("pform").addEventListener("submit",e=>{e.preventDefault();S.name=$("pinput").value.trim().slice(0,60)||"Uten navn";save();renderTabs();editName(false);$("pname").textContent=S.name});
 $("pinput").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();editName(false)}});
-function pdelArm(){}
 // Prosjekttype og kategorier
 let catPrev=null;
 $("cattype").innerHTML=Object.entries(PTYPES).map(([k,t])=>`<option value="${k}">${esc(t.label)}</option>`).join("");
@@ -1206,8 +1153,8 @@ $("delyes").onclick=()=>{const f=cfmYes;$("delmodal").hidden=true;cfmYes=null;f&
 $("vreai").onclick=async()=>{const it=VL[VI];if(!it||ctl)return;const b=$("vreai");b.disabled=true;b.textContent="Leser …";
   it.aiDone=false;it.ok=false;await runAI(it);b.textContent="Les denne på nytt med AI";b.disabled=false;
   if(!$("viewer").hidden&&VL[VI]===it){show()}};
-$("vdel").onclick=()=>{const it=VL[VI];if(!it)return;last={it,idx:S.items.indexOf(it)};S.items=S.items.filter(i=>i!==it);VL.splice(VI,1);
-  summary();$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",6000);
+$("vdel").onclick=()=>{const it=VL[VI];if(!it)return;delItem(it);VL.splice(VI,1);
+  summary();
   if(!VL.length)return closeV();if(VI>=VL.length)VI=VL.length-1;show()};
 
 // Kontroll
@@ -1264,7 +1211,6 @@ function totals(p){const t={inn:0,ut:0,by:{}};for(const c of catsOf(p))t.by[c.n]
 const catOrder=p=>{const cs=catsOf(p);return[...cs.filter(c=>c.dir==="inn"),...cs.filter(c=>c.dir!=="inn")]};
 function yearOf(){const n={};for(const p of ALL.props)for(const i of p.items){const y=String(i.date||"").slice(0,4);if(/^\d{4}$/.test(y))n[y]=(n[y]||0)+1}
   return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||String(new Date().getFullYear())}
-const props=()=>ALL.props.filter(p=>!p.sample);
 async function saveFile(name,blob){
   if(window.claude){if(!DL){fstat("Nedlasting er ikke tilgjengelig her.");return false}
     try{await DL.save({filename:name,data:blob});return true}
@@ -1273,7 +1219,7 @@ async function saveFile(name,blob){
 function busy(btn,on,txt){btn.disabled=on;if(on){btn.dataset.t=btn.textContent;btn.textContent=txt}else if(btn.dataset.t)btn.textContent=btn.dataset.t}
 const serial=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");return m?(Date.UTC(+m[1],m[2]-1,+m[3])-Date.UTC(1899,11,30))/864e5:null};
 
-$("dlx").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fstat("Det er ingen kvitteringer å laste ned ennå.");return}
+$("dlx").onclick=async()=>{const ps=ALL.props;if(!ps.some(p=>p.items.length)){fstat("Det er ingen kvitteringer å laste ned ennå.");return}
   busy($("dlx"),true,"Lager Excel …");
   try{await lib(CDN+"xlsx@0.18.5/dist/xlsx.full.min.js",()=>window.XLSX);
     const X=XLSX,wb=X.utils.book_new(),used=new Set(["Sammendrag"]),NUM="#,##0.00",DAT="dd.mm.yyyy";
@@ -1282,7 +1228,7 @@ $("dlx").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fsta
     const head=["Prosjekt","Type","Inntekter","Kostnader","Resultat","Antall poster","Fra filer","Lagt inn manuelt","Godkjent"];
     const rows=ps.map(p=>{const t=totals(p);const nf=p.items.filter(i=>i.fname).length;return[p.name,ptype(p.type).label,t.inn,t.ut,t.inn-t.ut,p.items.length,nf,p.items.length-nf,p.items.filter(i=>i.ok).length]});
     const sum=head.map((h,k)=>k===0?"Totalt":k===1?"":rows.reduce((a,r)=>a+(+r[k]||0),0));
-    const sm=X.utils.aoa_to_sheet([["Regnskap – Kvitteringsmappa"],[`Laget ${new Date().toLocaleDateString("nb-NO")}`],["Oversikt laget med Kvitteringsmappa. Ikke et regnskapsprogram og ikke regnskaps- eller skatteråd. Kontroller tallene selv."],[],head,...rows,...(rows.length>1?[sum]:[])]);
+    const sm=X.utils.aoa_to_sheet([["Regnskap – Oppgjort AI"],[`Laget ${new Date().toLocaleDateString("nb-NO")}`],["Oversikt laget med Oppgjort AI. Ikke et regnskapsprogram og ikke regnskaps- eller skatteråd. Kontroller tallene selv."],[],head,...rows,...(rows.length>1?[sum]:[])]);
     const rg=X.utils.decode_range(sm["!ref"]);for(let r=4;r<=rg.e.r;r++)for(let c=2;c<=4;c++){const a=X.utils.encode_cell({r,c});if(sm[a]&&sm[a].t==="n")sm[a].z=NUM}
     sm["!cols"]=[{wch:28},...head.slice(1).map(h=>({wch:Math.max(12,h.length+2)}))];
     X.utils.book_append_sheet(wb,sm,"Sammendrag");
@@ -1295,11 +1241,11 @@ $("dlx").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fsta
       ws["!cols"]=[{wch:11},{wch:40},{wch:24},{wch:9},{wch:13},{wch:14},{wch:28},{wch:40}];ws["!autofilter"]={ref:`A1:H${p.items.length+1}`};
       X.utils.book_append_sheet(wb,ws,sheetName(p.name))}
     const buf=X.write(wb,{bookType:"xlsx",type:"array"});
-    if(await saveFile(`Kvitteringsmappa ${yearOf()}.xlsx`,new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})))fstat("Excel-filen er lastet ned.")}
+    if(await saveFile(`Oppgjort AI ${yearOf()}.xlsx`,new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})))fstat("Excel-filen er lastet ned.")}
   catch(e){fstat("Kunne ikke lage Excel-filen. Sjekk nettforbindelsen og prøv igjen.")}
   finally{busy($("dlx"),false)}};
 
-$("dlp").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fstat("Det er ingen kvitteringer å laste ned ennå.");return}
+$("dlp").onclick=async()=>{const ps=ALL.props;if(!ps.some(p=>p.items.length)){fstat("Det er ingen kvitteringer å laste ned ennå.");return}
   busy($("dlp"),true,"Lager PDF …");
   try{await lib(CDN+"jspdf@2.5.2/dist/jspdf.umd.min.js",()=>window.jspdf&&window.jspdf.jsPDF);
     await lib(CDN+"jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js",()=>window.jspdf.jsPDF.API.autoTable);
@@ -1308,10 +1254,10 @@ $("dlp").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fsta
     const D=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");return m?`${m[3]}.${m[2]}.${m[1]}`:T(d)};
     const doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth(),M=16,green=[43,182,115],dark=[11,11,11];
     doc.setFont("helvetica","bold");doc.setFontSize(22);doc.text("Regnskap",M,24);
-    doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(90);doc.text(T(`Laget med Kvitteringsmappa ${new Date().toLocaleDateString("nb-NO")}`),M,31);doc.setTextColor(0);
+    doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(90);doc.text(T(`Laget med Oppgjort AI ${new Date().toLocaleDateString("nb-NO")}`),M,31);doc.setTextColor(0);
     // Sammendrag for alle
     const tt=ps.map(p=>[p,totals(p)]);
-    doc.autoTable({startY:38,margin:{left:M,right:M},head:[["Prosjekt","Inntekter","Kostnader","Resultat"]],
+    doc.autoTable({startY:38,margin:{left:M,right:M,bottom:18},head:[["Prosjekt","Inntekter","Kostnader","Resultat"]],
       body:[...tt.map(([p,t])=>[T(p.name),K(t.inn),K(t.ut),K(t.inn-t.ut)]),
         ...(tt.length>1?[[{content:"Totalt",styles:{fontStyle:"bold"}},...[tt.reduce((a,[,t])=>a+t.inn,0),tt.reduce((a,[,t])=>a+t.ut,0),tt.reduce((a,[,t])=>a+t.inn-t.ut,0)].map(v=>({content:K(v),styles:{fontStyle:"bold"}}))]]:[])],
       headStyles:{fillColor:dark},columnStyles:{1:{halign:"right"},2:{halign:"right"},3:{halign:"right"}},styles:{fontSize:10}});
@@ -1319,32 +1265,31 @@ $("dlp").onclick=async()=>{const ps=props();if(!ps.some(p=>p.items.length)){fsta
       doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text(T(p.name),M,22);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(T(ptype(p.type).label),W-M,22,{align:"right"});
       const ok=p.items.filter(i=>i.ok).length;doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(90);
       doc.text(T(`${p.items.length===1?"1 post":p.items.length+" poster"} (${p.items.filter(i=>i.fname).length} fra filer), ${ok} godkjent`),M,28);doc.setTextColor(0);
-      doc.autoTable({startY:34,margin:{left:M,right:M},tableWidth:110,head:[["Kategori","Beløp"]],
+      doc.autoTable({startY:34,margin:{left:M,right:M,bottom:18},tableWidth:110,head:[["Kategori","Beløp"]],
         body:[...catOrder(p).map(c=>[T(c.n),K(t.by[c.n]||0)]),
+          [{content:T("Sum "+typeLbl(p)[0].toLowerCase()),styles:{fontStyle:"bold"}},{content:K(t.inn),styles:{fontStyle:"bold"}}],
           [{content:T("Sum "+typeLbl(p)[1].toLowerCase()),styles:{fontStyle:"bold"}},{content:K(t.ut),styles:{fontStyle:"bold"}}],
           [{content:T(typeLbl(p)[2]),styles:{fontStyle:"bold",textColor:dark,fillColor:[184,245,208]}},{content:K(t.inn-t.ut),styles:{fontStyle:"bold",fillColor:[184,245,208]}}]],
         headStyles:{fillColor:dark},columnStyles:{1:{halign:"right"}},styles:{fontSize:10}});
       doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("Alle poster",M,doc.lastAutoTable.finalY+12);
-      doc.autoTable({startY:doc.lastAutoTable.finalY+16,margin:{left:M,right:M},head:[["Dato","Beskrivelse","Kategori","Beløp","Godkjent"]],
+      doc.autoTable({startY:doc.lastAutoTable.finalY+16,margin:{left:M,right:M,bottom:18},head:[["Dato","Beskrivelse","Kategori","Beløp","Godkjent"]],
         body:sortDate(p.items).map(i=>[D(i.date),T(i.desc),T(i.cat),K(+i.amount||0),i.ok?"Ja":"Nei"]),
         headStyles:{fillColor:green,textColor:dark},columnStyles:{0:{cellWidth:22},2:{cellWidth:34},3:{halign:"right",cellWidth:30},4:{cellWidth:18}},styles:{fontSize:9,cellPadding:1.6}})}
     const n=doc.getNumberOfPages();for(let k=1;k<=n;k++){doc.setPage(k);doc.setFontSize(8);doc.setTextColor(120);
-      doc.text("Oversikt fra Kvitteringsmappa. Ikke et regnskapsprogram eller skatteråd. Kontroller tallene selv.",M,290);doc.text(`Side ${k} av ${n}`,W-M,290,{align:"right"});doc.setTextColor(0)}
-    if(await saveFile(`Kvitteringsmappa ${yearOf()}.pdf`,doc.output("blob")))fstat("PDF-rapporten er lastet ned.")}
+      doc.text("Oversikt fra Oppgjort AI. Ikke et regnskapsprogram eller skatteråd. Kontroller tallene selv.",M,290);doc.text(`Side ${k} av ${n}`,W-M,290,{align:"right"});doc.setTextColor(0)}
+    if(await saveFile(`Oppgjort AI ${yearOf()}.pdf`,doc.output("blob")))fstat("PDF-rapporten er lastet ned.")}
   catch(e){fstat("Kunne ikke lage PDF-rapporten. Sjekk nettforbindelsen og prøv igjen.")}
   finally{busy($("dlp"),false)}};
 
 const start=d=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!(s&&Array.isArray(s.props))&&d&&Array.isArray(d.props))s=d;
-  if(!(s&&Array.isArray(s.props))){let o=null;try{o=JSON.parse(localStorage.getItem(OLDKEY))}catch(e){}if(!(o&&Array.isArray(o.items))&&d&&Array.isArray(d.items))o=d;
-    if(o&&Array.isArray(o.items))s={props:[{id:"p1",name:"Min utleie",type:"utleie",items:o.items,sample:!!o.sample,sort:o.sort}]}}
-  if(s&&Array.isArray(s.props)){s.props=s.props.filter(p=>p&&!p.sample);ALL=s;ALL.props.forEach(p=>{if(!p.id)p.id=uid();if(!PTYPES[p.type])p.type="utleie";if(!Array.isArray(p.cats)||!p.cats.length)p.cats=stdCats(p.type);if(!Array.isArray(p.items))p.items=[];p.items.forEach(i=>{i.cat=fixCat(p,i.cat);if(i.thumb)putThumb(i.id,i.thumb)})})}
-  delete ALL.learn;S=ALL.props[0]||null;save();renderTabs();route();if($("tab-regnskap").hidden)summary();loadThumbs()};
+  // Rydd bort lagring fra det gamle navnet (Kvitteringsmappa)
+  try{["kvitteringsmappa.v1","kvitteringsmappa.v2","kvitteringsmappa.key"].forEach(k=>localStorage.removeItem(k));indexedDB.deleteDatabase("kvitteringsmappa")}catch(e){}
+  if(s&&Array.isArray(s.props)){s.props=s.props.filter(p=>p&&p.id);ALL=s;ALL.props.forEach(p=>{if(!PTYPES[p.type])p.type="egen";if(!Array.isArray(p.cats)||!p.cats.length)p.cats=stdCats(p.type);if(!Array.isArray(p.items))p.items=[];p.items.forEach(i=>{i.cat=fixCat(p,i.cat)})})}
+  S=ALL.props[0]||null;save();renderTabs();route();if($("tab-regnskap").hidden)summary();loadThumbs()};
 window.claude?.hot?.snapshot?.(()=>strip());
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
-// Vis lenken til Ta bilde-appen bare når den er satt opp på denne adressen
-fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&j.googleClientId)document.getElementById("tbli").hidden=false}).catch(()=>{});
 </script>
 </body>
 </html>

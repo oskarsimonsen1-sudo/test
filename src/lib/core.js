@@ -1,4 +1,4 @@
-// Felles hjelpefunksjoner for Cloudflare Pages Functions (Web Crypto, ingen Node-avhengigheter).
+// Oppgjort AI – felles hjelpefunksjoner for Cloudflare Workers (Web Crypto, ingen avhengigheter).
 // Krever: KV-binding som heter KV, og hemmeligheten SESSION_SECRET.
 const enc = new TextEncoder();
 
@@ -46,8 +46,14 @@ export const SESSION_DAYS = 30;
 // Felles innlogging for testere med passord (TEST_PASSWORD). Deler én månedskvote (TEST_LIMIT).
 export const TESTER = "Testbruker";
 export const pwHash = (env, pw) => hmac(env.SESSION_SECRET, "pw|" + pw);
+export const TEST_DAYS = 7;
+// Testerøkter er knyttet til passordet: byttes TEST_PASSWORD, blir alle testere logget ut.
+const pwTag = async (env) => (await hmac(env.SESSION_SECRET, "tag|" + (env.TEST_PASSWORD || ""))).slice(0, 12);
 export async function makeSession(env, email) {
-  const p = b64u(enc.encode(JSON.stringify({ e: email, x: Date.now() + SESSION_DAYS * 864e5 })));
+  const t = email === TESTER;
+  const d = { e: email, x: Date.now() + (t ? TEST_DAYS : SESSION_DAYS) * 864e5 };
+  if (t) d.v = await pwTag(env);
+  const p = b64u(enc.encode(JSON.stringify(d)));
   return p + "." + (await hmac(env.SESSION_SECRET, p));
 }
 export async function readSession(env, req) {
@@ -58,7 +64,9 @@ export async function readSession(env, req) {
   if (!p || !s || !same(await hmac(env.SESSION_SECRET, p), s)) return null;
   try {
     const d = JSON.parse(fromB64u(p));
-    return d.x > Date.now() && (normEmail(d.e) || d.e === TESTER) ? d.e : null;
+    if (!(d.x > Date.now())) return null;
+    if (d.e === TESTER) return env.TEST_PASSWORD && d.v === (await pwTag(env)) ? TESTER : null;
+    return normEmail(d.e) ? d.e : null;
   } catch {
     return null;
   }
@@ -78,6 +86,8 @@ export function newCode() {
   return String(v % 1_000_000).padStart(6, "0");
 }
 export const month = () => new Date().toISOString().slice(0, 7);
+// Atomisk teller for innloggingsforsøk (se quota.js)
+export const limiter = (env, name) => env.QUOTA.get(env.QUOTA.idFromName("lim:" + name));
 export const kvGet = (env, key) => env.KV.get(key, { type: "json" });
 export const kvPut = (env, key, value, ttlSeconds) =>
   env.KV.put(key, JSON.stringify(value), ttlSeconds ? { expirationTtl: Math.max(60, ttlSeconds) } : undefined);
